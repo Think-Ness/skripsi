@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Script Presentasi Sidang — Sigap Dwi Aminullah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --gold: #b8860b;
+  --gold-light: #f0d080;
+  --cream: #faf6ee;
+  --paper: #f4ede0;
+  --muted: #8a7a60;
+  --border: #d4c4a0;
+  --red: #8b2020;
+  --green: #1e5c2e;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ── TOP BAR ── */
+header {
+  background: var(--ink);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-left {
+  display: flex;
+  flex-direction: column;
+}
+.header-label {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  color: var(--cream);
+  font-style: italic;
+}
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.lang-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 3px;
+  gap: 2px;
+}
+.lang-btn {
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: rgba(250,246,238,0.5);
+  transition: all 0.2s;
+}
+.lang-btn.active { background: var(--gold); color: var(--ink); }
+
+.mode-btn {
+  padding: 6px 14px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid rgba(250,246,238,0.2);
+  background: transparent;
+  color: rgba(250,246,238,0.6);
+  transition: all 0.2s;
+}
+.mode-btn.active {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+}
+
+/* ── TIMER ── */
+.timer-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timer-display {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--gold-light);
+  min-width: 60px;
+  text-align: center;
+}
+.timer-btn {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(250,246,238,0.3);
+  background: transparent;
+  color: var(--cream);
+  font-size: 12px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.timer-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+
+/* ── PROGRESS BAR ── */
+.progress-bar {
+  height: 3px;
+  background: rgba(184,134,11,0.2);
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.3s;
+}
+
+/* ── SLIDE NAV SIDEBAR ── */
+.layout {
+  display: flex;
+  min-height: calc(100vh - 70px);
+}
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  background: var(--paper);
+  border-right: 1px solid var(--border);
+  padding: 16px 0;
+  position: sticky;
+  top: 70px;
+  height: calc(100vh - 70px);
+  overflow-y: auto;
+}
+.sidebar-item {
+  padding: 10px 16px;
+  font-size: 12px;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  color: var(--muted);
+  transition: all 0.15s;
+  line-height: 1.4;
+}
+.sidebar-item:hover { background: rgba(184,134,11,0.08); color: var(--ink); }
+.sidebar-item.active {
+  border-left-color: var(--gold);
+  background: rgba(184,134,11,0.1);
+  color: var(--ink);
+  font-weight: 500;
+}
+.sidebar-num {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 2px;
+}
+.sidebar-dur {
+  font-size: 10px;
+  color: var(--muted);
+  float: right;
+}
+
+/* ── MAIN CONTENT ── */
+.main {
+  flex: 1;
+  padding: 32px 40px 80px;
+  max-width: 760px;
+}
+
+/* ── SLIDE SCRIPT BLOCK ── */
+.script-block {
+  display: none;
+  animation: fadeIn 0.25s ease;
+}
+.script-block.active { display: block; }
+
+@keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+
+.slide-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.slide-num-badge {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.slide-meta-info { flex: 1; }
+.slide-tag-sm {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+.slide-title-sm {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--ink);
+}
+.dur-badge {
+  font-size: 11px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 3px 10px;
+  color: var(--muted);
+}
+
+/* ── SCRIPT TEXT ── */
+.script-section {
+  margin-bottom: 24px;
+}
+.script-section-label {
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* TELEPROMPTER MODE */
+.script-text {
+  font-size: 15px;
+  line-height: 2;
+  color: var(--ink);
+}
+.script-text.teleprompter {
+  font-size: 19px;
+  line-height: 2.2;
+  color: #1a1208;
+  background: #1a1208;
+  color: var(--gold-light);
+  padding: 24px;
+  border-radius: 8px;
+  font-weight: 300;
+}
+
+/* Emphasis markers */
+.em-bold { font-weight: 700; }
+.em-pause {
+  display: inline-block;
+  background: rgba(184,134,11,0.15);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 0 6px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  vertical-align: middle;
+  margin: 0 3px;
+  font-style: normal;
+}
+.em-stress {
+  color: var(--red);
+  font-weight: 600;
+}
+.em-slow {
+  display: inline-block;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+/* Notes box */
+.notes-box {
+  background: #fffbf0;
+  border-left: 3px solid var(--gold);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: #5c4a1a;
+  margin-top: 12px;
+  line-height: 1.65;
+}
+.notes-box::before { content: "📌 Catatan: "; font-weight: 700; }
+
+.delivery-box {
+  background: #f0f8f0;
+  border-left: 3px solid var(--green);
+  border-radius: 0 6px 6px 0;
+  padding: 12px 16px;
+  font-size: 12.5px;
+  color: #1e3a1e;
+  margin-top: 10px;
+  line-height: 1.65;
+}
+.delivery-box::before { content: "🎤 Delivery: "; font-weight: 700; }
+
+/* ── NAV BUTTONS ── */
+.nav-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+.nav-foot-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  background: white;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.nav-foot-btn:hover { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.nav-foot-btn:disabled { opacity: 0.3; cursor: default; }
+.nav-foot-btn.primary { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.nav-foot-btn.primary:hover { background: var(--gold); color: var(--ink); border-color: var(--gold); }
+
+/* ── TOTAL DURATION ── */
+.total-dur {
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .sidebar { display: none; }
+  .main { padding: 20px 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <span class="header-label">Script Presentasi Sidang</span>
+    <span class="header-title">Sigap Dwi Aminullah · Perbandingan Agama</span>
+  </div>
+  <div class="header-controls">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btnID" onclick="setLang('id')">ID</button>
+    </div>
+    <button class="mode-btn active" id="btnNormal" onclick="setMode('normal')">📄 Normal</button>
+    <button class="mode-btn" id="btnTele" onclick="setMode('tele')">🎤 Teleprompter</button>
+    <div class="timer-wrap">
+      <button class="timer-btn" onclick="resetTimer()">↺</button>
+      <span class="timer-display" id="timerDisplay">00:00</span>
+      <button class="timer-btn" id="timerToggle" onclick="toggleTimer()">▶</button>
+    </div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:10%"></div></div>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+  <!-- filled by JS -->
+</div>
+
+<!-- MAIN -->
+<div class="main" id="mainContent">
+  <!-- filled by JS -->
+</div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+// DATA — ALL SLIDES SCRIPT (EN + ID)
+// ═══════════════════════════════════════════════════════
+const slides = [
+  {
+    num: 1,
+    tag: { en: "Opening", id: "Pembukaan" },
+    title: { en: "Cover — Opening", id: "Cover — Pembukaan" },
+    dur: "~1 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Opening Statement</div>
+        <div class="script-text">
+          Assalamu'alaikum warahmatullahi wabarakatuh.
+          <span class="em-pause">PAUSE</span><br><br>
+          Bismillahirrahmanirrahim.<br><br>
+          Distinguished members of the examining committee, <span class="em-slow">I humbly present my undergraduate thesis</span> entitled:
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold em-slow">"The Digitalization of Prayer from a Christian Theological Perspective: Between Innovation and Tradition."</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          My name is Sigap Dwi Aminullah, student number 43.2022.212199, from the Comparative Study of Religions program, Faculty of Ushuluddin, Universitas Darussalam Gontor.
+          <span class="em-pause">PAUSE</span><br><br>
+          I am grateful for the opportunity to present the findings of this research before this esteemed committee today.
+        </div>
+        <div class="delivery-box">Berdiri tegak, senyum tipis, kontak mata ke setiap penguji bergantian. Ucapkan salam dengan tenang dan jelas — jangan terburu-buru. Ini kesan pertama yang menentukan.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Kalimat Pembuka</div>
+        <div class="script-text">
+          Assalamu'alaikum warahmatullahi wabarakatuh.
+          <span class="em-pause">JEDA</span><br><br>
+          Bismillahirrahmanirrahim.<br><br>
+          Yang terhormat Bapak/Ibu dewan penguji, <span class="em-slow">dengan segala kerendahan hati saya mempersembahkan skripsi saya</span> yang berjudul:
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold em-slow">"Digitalisasi Doa dalam Perspektif Teologi Kristen: Antara Inovasi dan Tradisi."</span>
+          <span class="em-pause">JEDA</span><br><br>
+          Nama saya Sigap Dwi Aminullah, NIM 43.2022.212199, dari program studi Perbandingan Agama, Fakultas Ushuluddin, Universitas Darussalam Gontor.
+          <span class="em-pause">JEDA</span><br><br>
+          Saya bersyukur atas kesempatan yang diberikan untuk mempresentasikan temuan penelitian ini di hadapan dewan penguji hari ini.
+        </div>
+        <div class="delivery-box">Berdiri tegak, senyum tipis, kontak mata bergantian ke setiap penguji. Ucapkan salam dengan tenang dan jelas — jangan terburu-buru. Ini kesan pertama yang menentukan.</div>
+      </div>`
+    }
+  },
+  {
+    num: 2,
+    tag: { en: "Slide 2", id: "Slide 2" },
+    title: { en: "Outline", id: "Sistematika Presentasi" },
+    dur: "~1 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Roadmap</div>
+        <div class="script-text">
+          Allow me to briefly outline how this presentation will proceed.<br><br>
+          I will begin with the <span class="em-bold">background and research problem</span> — why this topic matters and what two questions this study seeks to answer.<br><br>
+          I will then explain the <span class="em-bold">theoretical framework</span> — the integrative analysis model that combines Campbell's digital religion theory with Christian theological criteria.<br><br>
+          After that, I will present findings from the analysis in <span class="em-bold">Chapter II and Chapter III</span>, covering the landscape of digital prayer and the theological evaluation.<br><br>
+          And I will close with the <span class="em-bold">conclusions</span> that directly answer both research questions.
+          <span class="em-pause">PAUSE</span><br><br>
+          The key thesis of this entire study — which I will return to at the end — is that digital prayer is <span class="em-stress">valid though limited.</span>
+        </div>
+        <div class="notes-box">Tunjuk slide outline saat menyebut tiap bagian. Ini membantu penguji mengikuti alur dan menunjukkan bahwa struktur presentasimu sistematis.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Peta Alur</div>
+        <div class="script-text">
+          Izinkan saya menjelaskan secara singkat alur presentasi yang akan saya sampaikan.<br><br>
+          Saya akan mulai dengan <span class="em-bold">latar belakang dan rumusan masalah</span> — mengapa topik ini penting dan dua pertanyaan apa yang ingin dijawab penelitian ini.<br><br>
+          Kemudian saya akan menjelaskan <span class="em-bold">kerangka teori</span> — model analisis integratif yang menggabungkan teori digital religion Campbell dengan kriteria teologis Kristen.<br><br>
+          Setelah itu, saya akan memaparkan temuan dari analisis <span class="em-bold">Bab II dan Bab III</span>, mencakup lanskap doa digital dan evaluasi teologisnya.<br><br>
+          Dan saya akan menutup dengan <span class="em-bold">kesimpulan</span> yang secara langsung menjawab kedua rumusan masalah.
+          <span class="em-pause">JEDA</span><br><br>
+          Tesis utama dari seluruh penelitian ini — yang akan saya kembalikan di akhir — adalah bahwa doa digital bersifat <span class="em-stress">valid though limited.</span>
+        </div>
+        <div class="notes-box">Tunjuk slide outline saat menyebut tiap bagian. Ini membantu penguji mengikuti alur dan menunjukkan bahwa struktur presentasimu sistematis.</div>
+      </div>`
+    }
+  },
+  {
+    num: 3,
+    tag: { en: "Slide 3 · Chapter I", id: "Slide 3 · Bab I" },
+    title: { en: "Background & Research Problem", id: "Latar Belakang & Rumusan Masalah" },
+    dur: "~2 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Setting the Scene</div>
+        <div class="script-text">
+          We are living in an era where <span class="em-stress">prayer has gone digital.</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          Millions of Christians today open their smartphones to pray — through apps like Hallow and Pray.com, through livestreamed Sunday services, through prayer walls on church websites, and through Facebook prayer groups that span entire continents.<br><br>
+          This is not a marginal phenomenon. When the COVID-19 pandemic struck, <span class="em-bold">ninety percent of congregations worldwide shifted their worship entirely online.</span> Digital prayer moved from optional convenience to existential necessity — almost overnight.
+          <span class="em-pause">PAUSE</span><br><br>
+          Yet here lies the problem. <span class="em-slow">Existing scholarship has largely described this phenomenon sociologically.</span> What has been missing is a serious theological evaluation — <span class="em-bold">does Christian doctrine actually permit this? Is digital prayer valid worship?</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          This research therefore asks two specific questions.<br><br>
+          <span class="em-bold">First:</span> Can online prayer be considered a valid form of worship according to Christian teachings?<br><br>
+          <span class="em-bold">Second:</span> What are Christian theological perspectives on the practice of prayer through digital media?<br><br>
+          To answer these questions, this study employs a normative-theological approach through library research — analyzing authoritative Christian sources and academic literature.
+        </div>
+        <div class="delivery-box">Pada kalimat "ninety percent" — angkat nada sedikit, lalu turun saat kalimat "almost overnight." Beri jeda setelah rumusan masalah pertama sebelum melanjutkan ke yang kedua. Dua RM ini adalah jantung skripsimu — sampaikan dengan mantap.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Membangun Konteks</div>
+        <div class="script-text">
+          Kita hidup di era di mana <span class="em-stress">doa telah bermigrasi ke ruang digital.</span>
+          <span class="em-pause">JEDA</span><br><br>
+          Jutaan umat Kristen hari ini membuka smartphone mereka untuk berdoa — melalui aplikasi seperti Hallow dan Pray.com, melalui ibadah minggu yang di-livestream, melalui prayer wall di website gereja, dan melalui grup doa di Facebook yang mencakup seluruh benua.<br><br>
+          Ini bukan fenomena kecil. Ketika pandemi COVID-19 melanda, <span class="em-bold">sembilan puluh persen jemaat di seluruh dunia memindahkan ibadah mereka sepenuhnya ke online.</span> Doa digital bergeser dari kemudahan opsional menjadi kebutuhan eksistensial — hampir dalam semalam.
+          <span class="em-pause">JEDA</span><br><br>
+          Namun di sinilah masalahnya. <span class="em-slow">Kajian-kajian yang ada selama ini sebagian besar hanya mendeskripsikan fenomena ini secara sosiologis.</span> Yang belum ada adalah evaluasi teologis yang serius — <span class="em-bold">apakah doktrin Kristen benar-benar mengizinkan ini? Apakah doa digital merupakan ibadah yang sah?</span>
+          <span class="em-pause">JEDA</span><br><br>
+          Penelitian ini oleh karena itu mengajukan dua pertanyaan spesifik.<br><br>
+          <span class="em-bold">Pertama:</span> Apakah doa online dapat dianggap sebagai bentuk ibadah yang sah menurut ajaran Kristen?<br><br>
+          <span class="em-bold">Kedua:</span> Bagaimana perspektif teologi Kristen terhadap praktik doa melalui media digital?<br><br>
+          Untuk menjawab pertanyaan-pertanyaan ini, penelitian menggunakan pendekatan normatif-teologis melalui library research — menganalisis sumber-sumber otoritatif Kristen dan literatur akademik.
+        </div>
+        <div class="delivery-box">Pada kalimat "sembilan puluh persen" — angkat nada sedikit, lalu turun saat "hampir dalam semalam." Beri jeda setelah menyebut RM pertama sebelum melanjutkan ke RM kedua. Dua RM ini adalah jantung skripsimu — sampaikan dengan mantap.</div>
+      </div>`
+    }
+  },
+  {
+    num: 4,
+    tag: { en: "Slide 4 · Chapter I", id: "Slide 4 · Bab I" },
+    title: { en: "Integrative Analysis Model", id: "Model Analisis Integratif" },
+    dur: "~2 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Explaining the Framework</div>
+        <div class="script-text">
+          To analyze this phenomenon, I developed an <span class="em-bold">integrative analysis model</span> that works in three sequential stages.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Stage One is Description.</span> Here I use Campbell's digital religion theory — specifically its four concepts: networked religion, convergence, shaping technology, and online-offline integration — to map how digital prayer actually functions in the lives of contemporary Christians. <span class="em-slow">This stage answers the descriptive question: what is happening?</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Stage Two is Theological Evaluation.</span> The described phenomenon is then tested against four theological criteria derived from Christian doctrine — which I will elaborate shortly. <span class="em-slow">This stage answers the normative question: is it theologically sound?</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Stage Three is Normative Synthesis.</span> The findings from both stages are synthesized into conclusions about the validity, limitations, and theological possibilities of digital prayer.
+          <span class="em-pause">PAUSE</span><br><br>
+          This model is designed to avoid two extremes: <span class="em-stress">technological determinism</span> — which blindly accepts all digital innovation — and <span class="em-stress">theological fundamentalism</span> — which blindly rejects it. <span class="em-slow">Instead, it facilitates a critical dialogue between technological reality and theological tradition.</span>
+        </div>
+        <div class="delivery-box">Tunjuk diagram tiga tahap di slide saat menjelaskan tiap stage. Gerakan tangan dari kiri ke kanan — tahap 1 → 2 → 3 — membantu penguji mengikuti alur visual.</div>
+        <div class="notes-box">Jika ditanya "mengapa memilih Campbell?" — jawabannya sudah siap: Campbell adalah tokoh paling berpengaruh dalam digital religion studies, teorinya lintas tradisi, dan konsep online/offline integration-nya paling relevan untuk pertanyaan validitas ibadah.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Menjelaskan Kerangka</div>
+        <div class="script-text">
+          Untuk menganalisis fenomena ini, saya mengembangkan sebuah <span class="em-bold">model analisis integratif</span> yang bekerja dalam tiga tahap berurutan.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Tahap Pertama adalah Deskripsi.</span> Di sini saya menggunakan teori digital religion Campbell — khususnya empat konsepnya: networked religion, convergence, shaping technology, dan online-offline integration — untuk memetakan bagaimana doa digital sebenarnya berfungsi dalam kehidupan umat Kristen kontemporer. <span class="em-slow">Tahap ini menjawab pertanyaan deskriptif: apa yang terjadi?</span>
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Tahap Kedua adalah Evaluasi Teologis.</span> Fenomena yang telah dideskripsikan kemudian diuji terhadap empat kriteria teologis yang berasal dari doktrin Kristen — yang akan saya elaborasi sebentar lagi. <span class="em-slow">Tahap ini menjawab pertanyaan normatif: apakah ini secara teologis dapat dipertanggungjawabkan?</span>
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Tahap Ketiga adalah Sintesis Normatif.</span> Temuan dari kedua tahap sebelumnya disintesis menjadi kesimpulan tentang validitas, keterbatasan, dan kemungkinan teologis doa digital.
+          <span class="em-pause">JEDA</span><br><br>
+          Model ini dirancang untuk menghindari dua ekstrem: <span class="em-stress">determinisme teknologi</span> — yang menerima begitu saja semua inovasi digital — dan <span class="em-stress">fundamentalisme teologis</span> — yang menolaknya secara buta. <span class="em-slow">Sebaliknya, model ini memfasilitasi dialog kritis antara realitas teknologi dan tradisi teologis.</span>
+        </div>
+        <div class="delivery-box">Tunjuk diagram tiga tahap di slide saat menjelaskan tiap stage. Gerakan tangan dari kiri ke kanan membantu penguji mengikuti alur visual.</div>
+        <div class="notes-box">Jika ditanya "mengapa memilih Campbell?" — jawabannya sudah siap: Campbell adalah tokoh paling berpengaruh dalam digital religion studies, teorinya lintas tradisi, dan konsep online/offline integration-nya paling relevan untuk pertanyaan validitas ibadah.</div>
+      </div>`
+    }
+  },
+  {
+    num: 5,
+    tag: { en: "Slide 5 · Chapter II", id: "Slide 5 · Bab II" },
+    title: { en: "The Landscape of Digital Prayer", id: "Lanskap Doa Digital" },
+    dur: "~1.5 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Chapter II Summary</div>
+        <div class="script-text">
+          Chapter Two maps the empirical landscape of digital prayer — what it looks like in practice.
+          <span class="em-pause">PAUSE</span><br><br>
+          Digital prayer today takes four primary forms: <span class="em-bold">mobile prayer applications</span> such as Hallow for Catholic users and Pray.com for evangelical ones; <span class="em-bold">social media prayer communities</span> on Facebook, Instagram, and even TikTok; <span class="em-bold">livestreamed worship services</span>; and <span class="em-bold">online prayer walls</span> hosted on church websites.<br><br>
+          What is significant here is that the design philosophy of each application is not theologically neutral. <span class="em-slow">Hallow emphasizes sacramental liturgy and the Catholic calendar. Pray.com offers personalized, non-denominational spirituality. Echo Prayer integrates directly with local church communities.</span> These are not just different user interfaces — they reflect fundamentally different theologies of what prayer is and who the church is.
+          <span class="em-pause">PAUSE</span><br><br>
+          In terms of challenges, digital prayer faces four significant tensions: <span class="em-bold">authenticity</span>, <span class="em-bold">embodiment</span>, <span class="em-bold">commercialization</span>, and the <span class="em-bold">attention economy</span> — the fact that the same devices designed to distract us are now being asked to facilitate our deepest spiritual encounters with God.
+        </div>
+        <div class="delivery-box">Jangan hafal nama semua aplikasi — cukup sebut 2–3 yang paling kuat contohnya (Hallow, Pray.com, Echo Prayer). Yang penting adalah argumen bahwa desain aplikasi ≠ netral secara teologis. Ini yang membuat BAB 2 bukan sekadar deskripsi.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Ringkasan Bab II</div>
+        <div class="script-text">
+          Bab Dua memetakan lanskap empiris doa digital — bagaimana wujudnya dalam praktik.
+          <span class="em-pause">JEDA</span><br><br>
+          Doa digital hari ini mengambil empat bentuk utama: <span class="em-bold">aplikasi doa mobile</span> seperti Hallow untuk pengguna Katolik dan Pray.com untuk evangelikal; <span class="em-bold">komunitas doa di media sosial</span> di Facebook, Instagram, dan bahkan TikTok; <span class="em-bold">ibadah yang di-livestream</span>; dan <span class="em-bold">prayer wall online</span> yang dihosting di website gereja.<br><br>
+          Yang penting di sini adalah bahwa filosofi desain setiap aplikasi tidaklah netral secara teologis. <span class="em-slow">Hallow menekankan liturgi sakramental dan kalender Katolik. Pray.com menawarkan spiritualitas yang personal dan non-denominasional. Echo Prayer terintegrasi langsung dengan komunitas gereja lokal.</span> Ini bukan sekadar antarmuka pengguna yang berbeda — mereka mencerminkan teologi yang fundamental berbeda tentang apa itu doa dan siapa gereja itu.
+          <span class="em-pause">JEDA</span><br><br>
+          Dalam hal tantangan, doa digital menghadapi empat ketegangan signifikan: <span class="em-bold">autentisitas</span>, <span class="em-bold">embodiment</span>, <span class="em-bold">komersialisasi</span>, dan <span class="em-bold">attention economy</span> — kenyataan bahwa perangkat yang sama yang dirancang untuk mengalihkan perhatian kita kini diminta untuk memfasilitasi perjumpaan spiritual kita yang paling mendalam dengan Tuhan.
+        </div>
+        <div class="delivery-box">Jangan hafal nama semua aplikasi — cukup sebut 2–3 yang paling kuat (Hallow, Pray.com, Echo Prayer). Yang penting adalah argumen bahwa desain aplikasi ≠ netral secara teologis. Inilah yang membuat BAB 2 bukan sekadar deskripsi.</div>
+      </div>`
+    }
+  },
+  {
+    num: 6,
+    tag: { en: "Slide 6 · Chapter III", id: "Slide 6 · Bab III" },
+    title: { en: "Theological Analysis", id: "Analisis Teologis" },
+    dur: "~2 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Chapter III Core Analysis</div>
+        <div class="script-text">
+          Chapter Three is the analytical heart of this research. It examines digital prayer through three theological dimensions.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">First — Communication and Presence.</span> Christian theology has always understood prayer as fundamentally relational. E. M. Bounds famously defined prayer as "the intercourse between God and the soul." The question for digital prayer is therefore: can a soul genuinely encounter God through a screen? Tim Hutchings identifies three forms of presence in digital religious contexts — sensory, social, and spiritual — and argues that <span class="em-slow">digital presence is real, but qualitatively different from physical co-presence.</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Second — Validity and Authority.</span> I found that digital prayer's validity cannot be assessed in binary terms — valid or invalid. It is <span class="em-stress">conditional.</span> It depends on intentionality, ecclesial grounding, and whether it functions as a complement or a replacement. The balanced theological assessment I arrived at is this: digital prayer can be legitimate worship, but it faces real limitations, particularly in traditions that emphasize sacramental materiality.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Third — Spiritual Transformation.</span> The deepest question is whether digital prayer can actually form believers into Christlikeness. The research suggests it can — but it requires intentional resistance to the distraction-forming habits of the attention economy. Digital prayer must be practiced as a discipline, not consumed as content.
+          <span class="em-pause">PAUSE</span><br><br>
+          These three dimensions converge into my central conclusion: digital prayer is <span class="em-stress">valid though limited.</span>
+        </div>
+        <div class="delivery-box">Kutipan Bounds — "the intercourse between God and the soul" — sampaikan perlahan dan dengan penekanan. Ini kutipan primer yang kuat. Jangan lewatkan menyebut nama Hutchings untuk menunjukkan penguasaan literatur sekunder.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Analisis Inti Bab III</div>
+        <div class="script-text">
+          Bab Tiga adalah jantung analitis penelitian ini. Ia memeriksa doa digital melalui tiga dimensi teologis.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Pertama — Komunikasi dan Kehadiran.</span> Teologi Kristen selalu memahami doa sebagai hal yang fundamentally relasional. E. M. Bounds secara terkenal mendefinisikan doa sebagai "the intercourse between God and the soul" — persekutuan antara Tuhan dan jiwa. Pertanyaan untuk doa digital oleh karena itu adalah: dapatkah jiwa benar-benar berjumpa dengan Tuhan melalui layar? Tim Hutchings mengidentifikasi tiga bentuk kehadiran dalam konteks keagamaan digital — sensory, social, dan spiritual — dan berargumen bahwa <span class="em-slow">kehadiran digital itu nyata, tetapi secara kualitatif berbeda dari kehadiran fisik bersama.</span>
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Kedua — Validitas dan Otoritas.</span> Saya menemukan bahwa validitas doa digital tidak dapat dinilai secara biner — sah atau tidak sah. Ini bersifat <span class="em-stress">kondisional.</span> Bergantung pada intensionalitas, landasan eklesial, dan apakah ia berfungsi sebagai komplemen atau pengganti. Penilaian teologis yang seimbang yang saya capai adalah: doa digital dapat menjadi ibadah yang legitimate, tetapi ia menghadapi keterbatasan nyata, terutama dalam tradisi yang menekankan materialitas sakramental.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Ketiga — Transformasi Spiritual.</span> Pertanyaan terdalam adalah apakah doa digital benar-benar dapat membentuk orang percaya menjadi serupa Kristus. Penelitian ini menunjukkan bahwa hal itu bisa — tetapi memerlukan resistensi yang intentional terhadap kebiasaan distraksi yang dibentuk oleh attention economy. Doa digital harus dipraktikkan sebagai disiplin rohani, bukan dikonsumsi sebagai konten.
+          <span class="em-pause">JEDA</span><br><br>
+          Ketiga dimensi ini berkonvergensi pada kesimpulan sentral saya: doa digital bersifat <span class="em-stress">valid though limited.</span>
+        </div>
+        <div class="delivery-box">Kutipan Bounds — "the intercourse between God and the soul" — sampaikan perlahan dan dengan penekanan. Ini kutipan primer yang kuat. Jangan lewatkan menyebut Hutchings untuk menunjukkan penguasaan literatur sekunder.</div>
+      </div>`
+    }
+  },
+  {
+    num: 7,
+    tag: { en: "Slide 7 · Chapter III", id: "Slide 7 · Bab III" },
+    title: { en: "Denominational Responses", id: "Respons Denominasi" },
+    dur: "~2 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Three Traditions Compared</div>
+        <div class="script-text">
+          Sub-chapter 3.4 examines how three major Christian traditions have responded to digital prayer — and what their responses reveal about their core theological commitments.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">The Catholic Church</span> has approached digital prayer with theological caution. Its sacramental theology — rooted in the doctrine of the Incarnation and the real presence of Christ in the Eucharist — means that the most sacred acts of worship cannot be mediated digitally. The Church affirms digital tools as aids to personal devotion, but has reaffirmed, especially post-pandemic, that <span class="em-slow">physical attendance at Mass remains the normative expectation.</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Protestant and Evangelical theology</span> has been considerably more open. Its ecclesiology defines the church primarily as the people gathered around Word and Spirit — and in principle, that gathering can occur in digital space. The case of FBC Glenarden in Maryland — which developed a comprehensive online ministry including digital small groups and virtual membership — illustrates how Protestant ecclesiology can accommodate digital worship while maintaining pastoral accountability.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Pentecostal theology</span> has been the most enthusiastic, embracing digital platforms as legitimate extensions of Spirit-led global mission. However, I also identify a significant risk in this openness — the potential for commercialization and prosperity gospel distortions that digital anonymity can facilitate.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-slow">The diversity of these responses is not theological inconsistency — it is each tradition speaking from the depths of its own doctrinal commitments.</span>
+        </div>
+        <div class="delivery-box">Ini salah satu slide paling kaya. Presentasikan ketiganya dengan nada yang berbeda: hati-hati untuk Katolik, terbuka untuk Protestan, antusias untuk Pentakostal. Variasi nada membuat presentasi lebih hidup dan menunjukkan penguasaan karakter tiap tradisi.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Tiga Tradisi Dibandingkan</div>
+        <div class="script-text">
+          Sub-bab 3.4 memeriksa bagaimana tiga tradisi Kristen utama merespons doa digital — dan apa yang respons mereka ungkapkan tentang komitmen teologis inti mereka.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Gereja Katolik</span> mendekati doa digital dengan kehati-hatian teologis. Teologi sakramentalnya — yang berakar pada doktrin Inkarnasi dan kehadiran nyata Kristus dalam Ekaristi — berarti bahwa tindakan ibadah yang paling sakral tidak dapat dimediasi secara digital. Gereja mengakui alat digital sebagai bantuan untuk devosi pribadi, tetapi telah menegaskan kembali, terutama pasca-pandemi, bahwa <span class="em-slow">kehadiran fisik di Misa tetap merupakan ekspektasi normatif.</span>
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Teologi Protestan dan Evangelikal</span> jauh lebih terbuka. Eklesiologinya mendefinisikan gereja terutama sebagai orang-orang yang berkumpul di sekitar Firman dan Roh — dan pada prinsipnya, perkumpulan itu dapat terjadi di ruang digital. Kasus FBC Glenarden di Maryland — yang mengembangkan pelayanan online komprehensif termasuk kelompok kecil digital dan keanggotaan virtual — menggambarkan bagaimana eklesiologi Protestan dapat mengakomodasi ibadah digital sambil mempertahankan akuntabilitas pastoral.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Teologi Pentakostal</span> adalah yang paling antusias, merangkul platform digital sebagai perpanjangan legitimate misi global yang dipimpin Roh. Namun saya juga mengidentifikasi risiko signifikan dalam keterbukaan ini — potensi komersialisasi dan distorsi prosperity gospel yang dapat difasilitasi oleh anonimitas digital.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-slow">Keberagaman respons ini bukan ketidakkonsistenan teologis — melainkan setiap tradisi berbicara dari kedalaman komitmen doktrinalnya sendiri.</span>
+        </div>
+        <div class="delivery-box">Ini salah satu slide paling kaya. Presentasikan ketiganya dengan nada yang berbeda: hati-hati untuk Katolik, terbuka untuk Protestan, antusias untuk Pentakostal. Variasi nada membuat presentasi lebih hidup dan menunjukkan penguasaan karakter tiap tradisi.</div>
+      </div>`
+    }
+  },
+  {
+    num: 8,
+    tag: { en: "Slide 8 · Chapter III", id: "Slide 8 · Bab III" },
+    title: { en: "Four Theological Criteria", id: "Empat Kriteria Teologis" },
+    dur: "~1.5 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">The Core Framework</div>
+        <div class="script-text">
+          From the entirety of Chapter Three's analysis, I synthesized <span class="em-bold">four theological criteria</span> that together form the evaluative framework for determining whether digital prayer is valid.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Criterion One:</span> Prayer must remain <span class="em-stress">authentic personal communication with God</span> — not a performance for human audiences. Jesus himself warned against those who pray "to be seen by others" in Matthew 6:5.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Criterion Two:</span> The <span class="em-stress">incarnational principle</span> must be honored. Because God chose to become physically present in Jesus Christ, John 1:14, materiality and embodiment carry theological weight. Digital prayer must therefore complement, not replace, embodied worship.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Criterion Three:</span> Genuine <span class="em-stress">ecclesial community — koinonia</span> — must be maintained. Acts 2:42 and Hebrews 10:25 point to the indispensable role of gathered community. Digital participation must strengthen, not displace, this community.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Criterion Four:</span> The practice must remain grounded in <span class="em-stress">scriptural truth and ecclesial authority</span>, as affirmed by the Westminster Confession of Faith.
+          <span class="em-pause">PAUSE</span><br><br>
+          When all four criteria are fulfilled — digital prayer is <span class="em-stress em-slow">valid though limited.</span>
+        </div>
+        <div class="delivery-box">Hitung dengan jari saat menyebut setiap kriteria — satu, dua, tiga, empat. Gerakan fisik kecil ini membantu penguji mengikuti dan menunjukkan kepercayaan diri. Kalimat terakhir — "valid though limited" — sampaikan dengan nada tenang dan pasti, bukan defensif.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Kerangka Inti</div>
+        <div class="script-text">
+          Dari keseluruhan analisis Bab Tiga, saya mensintesis <span class="em-bold">empat kriteria teologis</span> yang bersama-sama membentuk kerangka evaluatif untuk menentukan apakah doa digital itu sah.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Kriteria Pertama:</span> Doa harus tetap merupakan <span class="em-stress">komunikasi personal autentik dengan Tuhan</span> — bukan pertunjukan untuk audiens manusia. Yesus sendiri memperingatkan mereka yang berdoa "untuk dilihat orang" dalam Matius 6:5.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Kriteria Kedua:</span> <span class="em-stress">Prinsip Inkarnasi</span> harus dihormati. Karena Allah memilih untuk hadir secara fisik dalam Yesus Kristus, Yohanes 1:14, materialitas dan embodiment memiliki bobot teologis. Doa digital oleh karena itu harus melengkapi, bukan menggantikan, ibadah yang embodied.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Kriteria Ketiga:</span> <span class="em-stress">Komunitas eklesial yang autentik — koinonia</span> — harus dipertahankan. Kisah 2:42 dan Ibrani 10:25 menunjuk pada peran tak tergantikan dari komunitas yang berkumpul. Partisipasi digital harus memperkuat, bukan menggantikan, komunitas ini.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Kriteria Keempat:</span> Praktik tersebut harus tetap berakar pada <span class="em-stress">kebenaran Alkitab dan otoritas gereja</span>, sebagaimana ditegaskan oleh Westminster Confession of Faith.
+          <span class="em-pause">JEDA</span><br><br>
+          Ketika keempat kriteria terpenuhi — doa digital bersifat <span class="em-stress em-slow">valid though limited.</span>
+        </div>
+        <div class="delivery-box">Hitung dengan jari saat menyebut setiap kriteria — satu, dua, tiga, empat. Gerakan fisik kecil ini membantu penguji mengikuti dan menunjukkan kepercayaan diri. Kalimat terakhir — "valid though limited" — sampaikan dengan nada tenang dan pasti, bukan defensif.</div>
+      </div>`
+    }
+  },
+  {
+    num: 9,
+    tag: { en: "Slide 9 · Chapter IV", id: "Slide 9 · Bab IV" },
+    title: { en: "Conclusions", id: "Kesimpulan" },
+    dur: "~2 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Direct Answers to Both RQs</div>
+        <div class="script-text">
+          I now come to the conclusions — the direct answers to the two research questions that opened this study.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Regarding Research Question One</span> — Can online prayer be considered a valid form of worship according to Christian teachings?
+          <span class="em-pause">PAUSE</span><br><br>
+          The answer is: <span class="em-stress">yes — conditionally and limitedly.</span> Digital prayer qualifies as valid though limited worship. It is valid because it can preserve the essential relational nature of prayer as genuine communion with God. It is limited because it cannot fully replicate embodied presence, sacramental participation, and the depth of face-to-face community. This holds across Catholic, Protestant, and Pentecostal traditions, each weighting the four criteria according to its own doctrinal commitments.
+          <span class="em-pause">PAUSE</span><br><br>
+          <span class="em-bold">Regarding Research Question Two</span> — What are Christian theological perspectives on digital prayer?
+          <span class="em-pause">PAUSE</span><br><br>
+          The answer is: <span class="em-stress">qualified and tradition-dependent.</span> There is no single Christian position. Catholic theology maintains sacramental caution rooted in the incarnational principle. Protestant theology exhibits word-centered openness — virtual gathering can constitute genuine church. Pentecostal theology embraces spirit-led innovation as a tool for global mission.
+          <span class="em-pause">PAUSE</span><br><br>
+          What unifies these diverse perspectives is a deeper truth: <span class="em-slow">how a Christian tradition responds to digital prayer reveals its most fundamental commitments about what prayer is, what the church is, and what the body means in worship.</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          This finding carries implications beyond Christianity — it offers a comparative model for anticipating how other faith traditions, including Islam, may respond to the digitalization of religious practice according to their own doctrinal priorities.
+        </div>
+        <div class="delivery-box">Ini slide paling penting. Bicara perlahan dan jelas. Saat menjawab RM 1 — beri jeda setelah kata "conditionally and limitedly" lalu lanjutkan penjelasan. Saat menyebut implikasi komparatif untuk Islam — ini menunjukkan relevansi penelitianmu dalam konteks universitas Islam. Sampaikan dengan percaya diri.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Jawaban Langsung atas Dua RM</div>
+        <div class="script-text">
+          Saya kini sampai pada kesimpulan — jawaban langsung atas dua rumusan masalah yang membuka penelitian ini.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Berkenaan dengan Rumusan Masalah Pertama</span> — Apakah doa online dapat dianggap sebagai bentuk ibadah yang sah menurut ajaran Kristen?
+          <span class="em-pause">JEDA</span><br><br>
+          Jawabannya adalah: <span class="em-stress">ya — secara kondisional dan terbatas.</span> Doa digital memenuhi syarat sebagai ibadah yang valid though limited. Ia sah karena dapat mempertahankan sifat relasional esensial dari doa sebagai persekutuan genuinus dengan Tuhan. Ia terbatas karena tidak dapat sepenuhnya mereplikasi kehadiran embodied, partisipasi sakramental, dan kedalaman komunitas tatap muka. Ini berlaku di tradisi Katolik, Protestan, dan Pentakostal, masing-masing menimbang empat kriteria sesuai komitmen doktrinalnya sendiri.
+          <span class="em-pause">JEDA</span><br><br>
+          <span class="em-bold">Berkenaan dengan Rumusan Masalah Kedua</span> — Bagaimana perspektif teologi Kristen terhadap doa digital?
+          <span class="em-pause">JEDA</span><br><br>
+          Jawabannya adalah: <span class="em-stress">terkualifikasi dan bergantung tradisi.</span> Tidak ada posisi Kristen tunggal. Teologi Katolik mempertahankan kehati-hatian sakramental yang berakar pada prinsip inkarnasional. Teologi Protestan menunjukkan keterbukaan berbasis Firman — pertemuan virtual dapat merupakan gereja yang genuine. Teologi Pentakostal merangkul inovasi yang dipimpin Roh sebagai alat misi global.
+          <span class="em-pause">JEDA</span><br><br>
+          Yang menyatukan perspektif-perspektif yang beragam ini adalah sebuah kebenaran yang lebih dalam: <span class="em-slow">bagaimana tradisi Kristen merespons doa digital mengungkapkan komitmen paling fundamentalnya tentang apa itu doa, apa itu gereja, dan apa artinya tubuh dalam ibadah.</span>
+          <span class="em-pause">JEDA</span><br><br>
+          Temuan ini memiliki implikasi melampaui kekristenan — ia menawarkan model komparatif untuk mengantisipasi bagaimana tradisi agama lain, termasuk Islam, mungkin merespons digitalisasi praktik keagamaan sesuai dengan prioritas doktrinal mereka sendiri.
+        </div>
+        <div class="delivery-box">Ini slide paling penting. Bicara perlahan dan jelas. Saat menjawab RM 1 — beri jeda setelah "secara kondisional dan terbatas" lalu lanjutkan. Saat menyebut implikasi untuk Islam — ini menunjukkan relevansi penelitianmu di konteks universitas Islam. Sampaikan dengan percaya diri.</div>
+      </div>`
+    }
+  },
+  {
+    num: 10,
+    tag: { en: "Slide 10 · Closing", id: "Slide 10 · Penutup" },
+    title: { en: "Closing Statement", id: "Penutup" },
+    dur: "~1 min",
+    script: {
+      en: `<div class="script-section">
+        <div class="script-section-label">Closing</div>
+        <div class="script-text">
+          To conclude this presentation, allow me to restate the central thesis one final time.
+          <span class="em-pause">PAUSE</span><br><br>
+          Digital prayer is <span class="em-bold em-slow">valid though limited.</span>
+          <span class="em-pause">PAUSE</span><br><br>
+          Theologically legitimate — when authentic communication is preserved, when the incarnational principle is honored, when genuine community is maintained, and when ecclesial authority is respected. But limited — in that it cannot and should not attempt to fully replace the depth of embodied worship that the Christian tradition has practiced for two millennia.
+          <span class="em-pause">PAUSE</span><br><br>
+          This conclusion, I believe, offers a principled and nuanced framework — not just for Christian communities navigating the digital age, but as a comparative model for all faith traditions facing the same question.
+          <span class="em-pause">PAUSE</span><br><br>
+          I am grateful for your attention, and I welcome your questions and feedback.
+          <span class="em-pause">PAUSE</span><br><br>
+          Wassalamu'alaikum warahmatullahi wabarakatuh.
+        </div>
+        <div class="delivery-box">Saat mengucapkan "valid though limited" untuk terakhir kali — berhenti sejenak sebelum dan sesudahnya. Biarkan kalimat itu menggantung. Ini adalah momen paling berkesan dari seluruh presentasi. Tutup dengan salam yang tenang dan tersenyum — bukan lega, tapi percaya diri.</div>
+        <div class="notes-box">Total waktu presentasi idealnya 12–15 menit. Setelah ini adalah sesi tanya jawab — gunakan dokumen Persiapan Sidang untuk bahan jawaban.</div>
+      </div>`,
+      id: `<div class="script-section">
+        <div class="script-section-label">Penutup</div>
+        <div class="script-text">
+          Untuk menutup presentasi ini, izinkan saya menyatakan kembali tesis sentral untuk terakhir kalinya.
+          <span class="em-pause">JEDA</span><br><br>
+          Doa digital bersifat <span class="em-bold em-slow">valid though limited.</span>
+          <span class="em-pause">JEDA</span><br><br>
+          Sah secara teologis — ketika komunikasi autentik dipertahankan, ketika prinsip inkarnasional dihormati, ketika komunitas sejati dipertahankan, dan ketika otoritas gereja dihormati. Namun terbatas — dalam arti bahwa ia tidak bisa dan tidak seharusnya mencoba untuk sepenuhnya menggantikan kedalaman ibadah yang embodied yang telah dipraktikkan oleh tradisi Kristen selama dua milenium.
+          <span class="em-pause">JEDA</span><br><br>
+          Kesimpulan ini, menurut saya, menawarkan kerangka yang berprinsip dan bernuansa — bukan hanya untuk komunitas Kristen yang menavigasi era digital, tetapi sebagai model komparatif bagi semua tradisi iman yang menghadapi pertanyaan yang sama.
+          <span class="em-pause">JEDA</span><br><br>
+          Saya berterima kasih atas perhatian Bapak/Ibu, dan saya menyambut pertanyaan serta masukan dari dewan penguji.
+          <span class="em-pause">JEDA</span><br><br>
+          Wassalamu'alaikum warahmatullahi wabarakatuh.
+        </div>
+        <div class="delivery-box">Saat mengucapkan "valid though limited" untuk terakhir kali — berhenti sejenak sebelum dan sesudahnya. Biarkan kalimat itu menggantung. Ini adalah momen paling berkesan dari seluruh presentasi. Tutup dengan salam yang tenang dan tersenyum — bukan lega, tapi percaya diri.</div>
+        <div class="notes-box">Total waktu presentasi idealnya 12–15 menit. Setelah ini adalah sesi tanya jawab — gunakan dokumen Persiapan Sidang untuk bahan jawaban.</div>
+      </div>`
+    }
+  }
+];
+
+// ═══════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════
+let currentSlide = 0;
+let lang = 'en';
+let mode = 'normal';
+let timerInterval = null;
+let timerSeconds = 0;
+let timerRunning = false;
+
+// ═══════════════════════════════════════════════════════
+// RENDER
+// ═══════════════════════════════════════════════════════
+function buildSidebar() {
+  const sb = document.getElementById('sidebar');
+  sb.innerHTML = slides.map((s, i) => `
+    <div class="sidebar-item ${i===0?'active':''}" onclick="goTo(${i})" id="sb${i}">
+      <span class="sidebar-num">SLIDE ${s.num} <span class="sidebar-dur">${s.dur}</span></span>
+      ${s.title[lang]}
+    </div>
+  `).join('');
+}
+
+function buildMain() {
+  const main = document.getElementById('mainContent');
+  main.innerHTML = slides.map((s, i) => `
+    <div class="script-block ${i===0?'active':''}" id="block${i}">
+      <div class="slide-meta">
+        <div class="slide-num-badge">${s.num}</div>
+        <div class="slide-meta-info">
+          <div class="slide-tag-sm">${s.tag[lang]}</div>
+          <div class="slide-title-sm">${s.title[lang]}</div>
+        </div>
+        <span class="dur-badge">⏱ ${s.dur}</span>
+      </div>
+      <div class="script-content">${s.script[lang]}</div>
+      <div class="nav-footer">
+        <button class="nav-foot-btn" onclick="goTo(${i-1})" ${i===0?'disabled':''}>◀ ${i===0?'—':'Prev'}</button>
+        <span class="total-dur">${i+1} / ${slides.length}</span>
+        <button class="nav-foot-btn primary" onclick="goTo(${i+1})" ${i===slides.length-1?'disabled':''}>
+          ${i===slides.length-1?'—':'Next ▶'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function goTo(n) {
+  if (n < 0 || n >= slides.length) return;
+  document.getElementById('block'+currentSlide).classList.remove('active');
+  document.getElementById('sb'+currentSlide).classList.remove('active');
+  currentSlide = n;
+  document.getElementById('block'+n).classList.add('active');
+  document.getElementById('sb'+n).classList.add('active');
+  document.getElementById('sb'+n).scrollIntoView({behavior:'smooth', block:'nearest'});
+  document.getElementById('mainContent').scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('progressFill').style.width = ((n+1)/slides.length*100)+'%';
+  applyMode();
+}
+
+function setLang(l) {
+  lang = l;
+  document.getElementById('btnEN').classList.toggle('active', l==='en');
+  document.getElementById('btnID').classList.toggle('active', l==='id');
+  buildSidebar();
+  buildMain();
+  goTo(currentSlide);
+}
+
+function setMode(m) {
+  mode = m;
+  document.getElementById('btnNormal').classList.toggle('active', m==='normal');
+  document.getElementById('btnTele').classList.toggle('active', m==='tele');
+  applyMode();
+}
+
+function applyMode() {
+  document.querySelectorAll('.script-text').forEach(el => {
+    if (mode === 'tele') el.classList.add('teleprompter');
+    else el.classList.remove('teleprompter');
+  });
+}
+
+// Timer
+function toggleTimer() {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerToggle').textContent = '▶';
+  } else {
+    timerInterval = setInterval(() => {
+      timerSeconds++;
+      const m = Math.floor(timerSeconds/60).toString().padStart(2,'0');
+      const s = (timerSeconds%60).toString().padStart(2,'0');
+      document.getElementById('timerDisplay').textContent = m+':'+s;
+      if (timerSeconds >= 900) document.getElementById('timerDisplay').style.color = '#ff6b6b';
+    }, 1000);
+    timerRunning = true;
+    document.getElementById('timerToggle').textContent = '⏸';
+  }
+}
+
+function resetTimer() {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerSeconds = 0;
+  document.getElementById('timerDisplay').textContent = '00:00';
+  document.getElementById('timerDisplay').style.color = 'var(--gold-light)';
+  document.getElementById('timerToggle').textContent = '▶';
+}
+
+// Keyboard
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goTo(currentSlide+1);
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') goTo(currentSlide-1);
+  if (e.key === ' ') { e.preventDefault(); toggleTimer(); }
+});
+
+// Init
+buildSidebar();
+buildMain();
+applyMode();
+</script>
+</body>
+</html>

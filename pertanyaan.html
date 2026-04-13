@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persiapan Sidang — Sigap Dwi Aminullah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --gold: #b8860b;
+    --gold-light: #f0d080;
+    --cream: #faf6ee;
+    --paper: #f4ede0;
+    --muted: #8a7a60;
+    --red: #8b2020;
+    --green: #1e5c2e;
+    --border: #d4c4a0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: var(--cream);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 40px solid rgba(184,134,11,0.15);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -20px; left: 60px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    border: 20px solid rgba(184,134,11,0.1);
+  }
+  .header-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  header h1 em {
+    font-style: italic;
+    color: var(--gold-light);
+  }
+  .header-meta {
+    font-size: 12px;
+    color: rgba(250,246,238,0.6);
+    margin-top: 12px;
+  }
+
+  /* ── NAV PILLS ── */
+  .nav-pills {
+    display: flex;
+    gap: 8px;
+    padding: 16px 40px;
+    background: var(--paper);
+    border-bottom: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .nav-pill {
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .nav-pill:hover, .nav-pill.active {
+    background: var(--ink);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main { max-width: 900px; margin: 0 auto; padding: 32px 24px 80px; }
+
+  /* ── SECTION HEADERS ── */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--ink);
+    margin: 40px 0 6px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title .icon { font-size: 20px; }
+  .section-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 20px;
+    font-style: italic;
+  }
+
+  /* ── QUESTION CARDS ── */
+  .q-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 14px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+  }
+  .q-header {
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    transition: background 0.15s;
+  }
+  .q-header:hover { background: var(--cream); }
+  .q-badge {
+    min-width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .badge-rm1 { background: #fff0d0; color: #8b5e00; }
+  .badge-rm2 { background: #e8f4e8; color: var(--green); }
+  .badge-met { background: #e8eaf6; color: #3949ab; }
+  .badge-teo { background: #fce4ec; color: #c62828; }
+  .badge-kri { background: #f3e5f5; color: #7b1fa2; }
+
+  .q-text {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+    flex: 1;
+    line-height: 1.5;
+  }
+  .q-arrow {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 3px;
+    transition: transform 0.2s;
+    flex-shrink: 0;
+  }
+  .q-card.open .q-arrow { transform: rotate(90deg); }
+
+  .q-answer {
+    display: none;
+    padding: 0 18px 18px 58px;
+    border-top: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .q-card.open .q-answer { display: block; }
+
+  .answer-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin: 14px 0 8px;
+  }
+  .answer-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: #2a2015;
+  }
+  .answer-text strong { color: var(--ink); }
+  .answer-text em { color: var(--red); font-style: normal; font-weight: 500; }
+
+  .tip-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #fffbf0;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    font-size: 12.5px;
+    color: #5c4a1a;
+  }
+  .tip-box::before { content: "💡 Tips: "; font-weight: 600; }
+
+  /* ── CATEGORY LABELS ── */
+  .cat-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 28px 0 12px;
+  }
+  .cat-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+  }
+  .cat-rm1 { background: #fff0d0; color: #8b5e00; }
+  .cat-rm2 { background: #e8f4e8; color: var(--green); }
+  .cat-met { background: #e8eaf6; color: #3949ab; }
+  .cat-teo { background: #fce4ec; color: #c62828; }
+  .cat-kri { background: #f3e5f5; color: #7b1fa2; }
+  .cat-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* ── GLOSSARY ── */
+  .glos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .glos-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .glos-term {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 2px;
+  }
+  .glos-origin {
+    font-size: 11px;
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 6px;
+  }
+  .glos-def {
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: #2a2015;
+  }
+  .glos-in-skripsi {
+    margin-top: 8px;
+    font-size: 12px;
+    padding: 6px 10px;
+    background: var(--cream);
+    border-radius: 4px;
+    color: var(--muted);
+    border-left: 2px solid var(--gold);
+  }
+  .glos-in-skripsi strong { color: var(--ink); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── SEARCH ── */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 20px;
+  }
+  .search-wrap input {
+    width: 100%;
+    padding: 10px 16px 10px 38px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    background: white;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input:focus { border-color: var(--gold); }
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  /* ── PROBABILITY BADGE ── */
+  .prob-badge {
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .prob-high { background: #ffebee; color: #c62828; }
+  .prob-med { background: #fff3e0; color: #e65100; }
+  .prob-low { background: #f3e5f5; color: #7b1fa2; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+
+  /* ── TAB SECTIONS ── */
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+
+  @media (min-width: 600px) {
+    .glos-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Persiapan Sidang Skripsi</div>
+  <h1>Digitalization of Prayer<br><em>from a Christian Theological Perspective</em></h1>
+  <div class="header-meta">Sigap Dwi Aminullah · Perbandingan Agama · Universitas Darussalam Gontor</div>
+</header>
+
+<div class="nav-pills">
+  <button class="nav-pill active" onclick="showTab('pertanyaan')">❓ Prediksi Pertanyaan Penguji</button>
+  <button class="nav-pill" onclick="showTab('glosarium')">📖 Glosarium Istilah</button>
+</div>
+
+<main>
+
+<!-- ════════════════════════════════════════════ -->
+<!--  TAB 1: PERTANYAAN                          -->
+<!-- ════════════════════════════════════════════ -->
+<div class="tab-section active" id="tab-pertanyaan">
+
+  <div class="section-title"><span class="icon">❓</span> Prediksi Pertanyaan Penguji</div>
+  <div class="section-sub">Klik pertanyaan untuk melihat poin jawaban. Tingkat kemungkinan muncul: <span style="color:#c62828;font-weight:600;">●Tinggi</span> <span style="color:#e65100;font-weight:600;">●Sedang</span> <span style="color:#7b1fa2;font-weight:600;">●Kemungkinan</span></div>
+
+  <!-- ─── RUMUSAN MASALAH 1 ─── -->
+  <div class="cat-row">
+    <span class="cat-label cat-rm1">Rumusan Masalah 1 — Validitas Digital Prayer</span>
+    <div class="cat-line"></div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-rm1">1</span>
+      <span class="q-text">Apa kesimpulan Anda: apakah digital prayer itu sah atau tidak menurut teologi Kristen?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Jawaban saya adalah <em>valid though limited</em> — sah secara teologis namun terbatas. Tidak bisa dijawab ya/tidak secara mutlak karena bersifat kondisional. Digital prayer sah apabila memenuhi empat kriteria teologis: (1) tetap merupakan komunikasi personal autentik dengan Tuhan, (2) menghormati prinsip Inkarnasi sebagai komplemen bukan pengganti ibadah fisik, (3) membangun komunitas gereja yang bertanggung jawab, dan (4) tunduk pada otoritas gereja dan kebenaran Alkitab. Ketika keempat kriteria ini terpenuhi, teologi Kristen mengakui digital prayer sebagai ekspresi ibadah yang legitimate.
+      </div>
+      <div class="tip-box">Gunakan frasa "valid though limited" — ini adalah rumusan kunci penelitian Anda. Jangan jawab seolah digital prayer sepenuhnya sah atau sepenuhnya tidak sah.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-rm1">2</span>
+      <span class="q-text">Dari mana Anda mendapat empat kriteria teologis itu? Apakah ada di dalam literatur atau Anda yang merumuskan sendiri?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Empat kriteria tersebut adalah <em>sintesis peneliti</em> yang dihasilkan melalui analisis integratif di BAB 3. Kriteria-kriteria itu tidak ditemukan secara terpisah dalam satu sumber, melainkan disarikan dari: (1) Bounds tentang hakikat doa sebagai komunikasi jiwa dengan Tuhan, (2) teologi Inkarnasi (Yohanes 1:14) yang menekankan materialitas, (3) eklesiologi Campbell dan McGrath tentang komunitas autentik, dan (4) Westminster Confession tentang otoritas gereja dalam ibadah. Model tiga tahap analisis integratif saya memungkinkan sintesis ini.
+      </div>
+      <div class="tip-box">Ini pertanyaan tentang orisinalitas penelitian Anda. Jawab dengan percaya diri bahwa ini hasil sintesis Anda, bukan sekadar mengutip satu sumber.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-rm1">3</span>
+      <span class="q-text">Mengapa Anda menggunakan kata "limited"? Apa keterbatasannya secara teologis?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        "Limited" karena digital prayer tidak dapat mereplikasi tiga dimensi yang secara teologis esensial: (1) <em>kehadiran fisik sakramental</em> — dalam tradisi Katolik khususnya, Ekaristi membutuhkan kehadiran tubuh; (2) <em>koinonia yang embodied</em> — persekutuan jemaat yang hadir secara fisik memiliki kedalaman relasional yang tidak tergantikan layar; (3) <em>disiplin spiritual</em> — kemudahan digital berpotensi mendorong superfisialitas dan menghindari komitmen yang justru diperlukan untuk pertumbuhan iman.
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── RUMUSAN MASALAH 2 ─── -->
+  <div class="cat-row" style="margin-top:28px;">
+    <span class="cat-label cat-rm2">Rumusan Masalah 2 — Perspektif Teologi Kristen</span>
+    <div class="cat-line"></div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-rm2">4</span>
+      <span class="q-text">Mengapa perspektif teologis Kristen terhadap digital prayer berbeda-beda antar denominasi? Mana yang paling relevan untuk dijadikan acuan?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Perbedaan itu bukan karena ketidakkonsistenan, melainkan karena tiap denominasi bertolak dari <em>komitmen teologis fundamental</em> yang berbeda. Katolik bertolak dari sakramentalitas dan prinsip Inkarnasi — maka digital prayer terbatas pada devosi pribadi. Protestan bertolak dari primasi Firman dan iman — maka persekutuan digital bisa sah selama Firman diberitakan. Pentakostal bertolak dari gerakan Roh yang bebas ruang — maka teknologi adalah perpanjangan misi global. Tidak ada satu yang "paling relevan" secara mutlak; relevansinya bergantung pada konteks teologis dan denominasional yang dikaji.
+      </div>
+      <div class="tip-box">Jangan terperangkap memilih satu denominasi sebagai "yang benar". Penelitian Anda justru berharga karena mengeksplorasi ketiganya secara komparatif.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-rm2">5</span>
+      <span class="q-text">Bagaimana Gereja Katolik memandang digital prayer, dan mengapa sikapnya lebih ketat dibanding Protestan?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Gereja Katolik mengakui nilai digital prayer sebagai sarana devosi pribadi, namun tegas menolaknya sebagai pengganti partisipasi sakramental. Dasar teologisnya adalah <em>teologi Inkarnasi</em> (Yoh 1:14) yang menegaskan bahwa Kristus hadir secara fisik, dan <em>real presence</em> dalam Ekaristi yang membutuhkan elemen fisik — roti, anggur, imposition of hands. Ini dikukuhkan dalam Katekismus Gereja Katolik. Sementara Protestan lebih terbuka karena eklesiologinya menekankan gereja sebagai "kumpulan orang percaya di sekitar Firman" — dan Firman dapat disampaikan secara digital.
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── METODOLOGI ─── -->
+  <div class="cat-row" style="margin-top:28px;">
+    <span class="cat-label cat-met">Metodologi &amp; Kerangka Teori</span>
+    <div class="cat-line"></div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-met">6</span>
+      <span class="q-text">Apa yang dimaksud dengan "model analisis integratif" dalam penelitian Anda dan bagaimana cara kerjanya?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Model analisis integratif saya menggabungkan teori digital religion (Campbell) dengan kerangka teologi Kristen dalam tiga tahap berurutan. <strong>Tahap 1 — Deskripsi Fenomena:</strong> menggunakan teori Campbell (networked religion, convergence, shaping technology, online/offline integration) untuk memetakan bagaimana digital prayer benar-benar berfungsi. <strong>Tahap 2 — Evaluasi Teologis:</strong> menguji fenomena tersebut menggunakan empat kriteria teologis Kristen. <strong>Tahap 3 — Sintesis Normatif:</strong> menghasilkan kesimpulan tentang validitas, keterbatasan, dan kemungkinan teologis digital prayer. Model ini menghindari dua ekstrem: determinisme teknologi dan fundamentalisme teologis.
+      </div>
+      <div class="tip-box">Bisa digambar di papan tulis saat sidang: kotak Fenomena → Evaluasi → Sintesis. Ini menunjukkan Anda benar-benar menguasai metodologi Anda.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-met">7</span>
+      <span class="q-text">Mengapa Anda memilih teori Campbell sebagai kerangka utama, bukan teori sosiologi agama lainnya?</span>
+      <span class="prob-badge prob-med">● Sedang</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Campbell dipilih karena tiga alasan spesifik: (1) teorinya tentang <em>networked religion</em> secara langsung mendeskripsikan bagaimana komunitas keagamaan beroperasi di era digital — relevan langsung dengan objek penelitian; (2) Campbell mengembangkan konsep <em>online/offline integration</em> yang penting untuk memahami bagaimana digital prayer berinteraksi dengan ibadah fisik, bukan menggantikannya; (3) Campbell sudah diuji secara luas dalam studi agama digital lintas tradisi, termasuk Kristen, sehingga dapat diintegrasikan dengan kerangka teologis Kristen tanpa kontradiksi epistemologis.
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-met">8</span>
+      <span class="q-text">Penelitian Anda bersifat library research. Apakah ini tidak terlalu lemah untuk menjawab pertanyaan empiris tentang praktik doa digital?</span>
+      <span class="prob-badge prob-med">● Sedang</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Sifat penelitian ini bukan empiris melainkan <em>normatif-teologis</em> — artinya pertanyaannya bukan "seberapa banyak orang melakukan digital prayer" tetapi "apakah digital prayer sah secara teologis." Pertanyaan normatif-teologis dijawab melalui analisis doktrinal dan tekstual, bukan survei empiris. Library research adalah metode yang tepat dan sudah mapan dalam studi teologi. Justru penelitian empiris saya rekomendasikan sebagai agenda penelitian lanjutan dalam bagian Saran.
+      </div>
+      <div class="tip-box">Pertanyaan ini kemungkinan muncul. Kuncinya: tegaskan bahwa jenis pertanyaan menentukan jenis metodologi yang tepat.</div>
+    </div>
+  </div>
+
+  <!-- ─── TEOLOGIS DALAM ─── -->
+  <div class="cat-row" style="margin-top:28px;">
+    <span class="cat-label cat-teo">Pertanyaan Teologis Mendalam</span>
+    <div class="cat-line"></div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-teo">9</span>
+      <span class="q-text">Apa yang dimaksud dengan "prinsip Inkarnasi" dan apa hubungannya dengan digital prayer?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Prinsip Inkarnasi bertolak dari Yohanes 1:14 — "Firman itu telah menjadi manusia" (<em>the Word became flesh</em>). Secara teologis, ini berarti Allah memilih kehadiran fisik dan material sebagai medium penyataan diri-Nya. Implikasinya terhadap digital prayer: jika Allah sendiri hadir secara fisik dalam Yesus Kristus, maka materialitas dan kehadiran tubuh dalam ibadah memiliki nilai teologis yang tidak bisa begitu saja diabaikan. Digital prayer yang sepenuhnya menghilangkan dimensi fisik berisiko bertentangan dengan logika Inkarnasi ini. Inilah mengapa kriteria kedua saya adalah digital prayer harus menjadi komplemen, bukan pengganti, ibadah yang embodied.
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-teo">10</span>
+      <span class="q-text">Bagaimana Matius 18:20 ("Di mana dua atau tiga berkumpul dalam nama-Ku") diterapkan dalam konteks digital prayer?</span>
+      <span class="prob-badge prob-med">● Sedang</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Ayat ini menjadi perdebatan teologis yang menarik dalam konteks digital. Tradisi Protestan cenderung menafsirkan "berkumpul" (gathered) secara inklusif — virtual gathering pun bisa memenuhi syarat ini, asalkan dilakukan dalam nama Kristus dengan iman yang sungguh. Tradisi Katolik lebih menekankan makna fisik dari "berkumpul" yang terkait dengan kehadiran nyata dalam satu ruang liturgis. Penelitian saya tidak menentukan interpretasi mana yang benar, tetapi menunjukkan bahwa perbedaan penafsiran ayat ini secara langsung menghasilkan perbedaan sikap denominasional terhadap ibadah digital.
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-teo">11</span>
+      <span class="q-text">Apa perbedaan antara "doa digital" (digital prayer) dan "ibadah digital" (digital worship)? Apakah penelitian Anda membedakan keduanya?</span>
+      <span class="prob-badge prob-med">● Sedang</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Ini pertanyaan yang tajam. Secara konseptual, <em>digital prayer</em> lebih sempit — merujuk pada praktik doa individual atau komunal yang dimediasi teknologi digital. <em>Digital worship</em> lebih luas — mencakup seluruh tindakan liturgis termasuk khotbah, sakramen, dan persekutuan. Dalam penelitian ini, saya menggunakan digital prayer sebagai konsep utama tetapi analisis teologisnya mencakup implikasinya terhadap worship yang lebih luas — khususnya di BAB 3 tentang validitas dan otoritas ibadah digital. Pembedaan ini relevan karena beberapa denominasi menerima digital prayer sebagai devosi pribadi tetapi menolak digital worship sebagai pengganti liturgi sakramental.
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── KRITIS ─── -->
+  <div class="cat-row" style="margin-top:28px;">
+    <span class="cat-label cat-kri">Pertanyaan Kritis &amp; Jebakan</span>
+    <div class="cat-line"></div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-kri">12</span>
+      <span class="q-text">Sebagai mahasiswa di universitas Islam, mengapa Anda meneliti teologi Kristen? Apa relevansinya dengan Perbandingan Agama?</span>
+      <span class="prob-badge prob-high">● Tinggi</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Justru inilah esensi Perbandingan Agama — memahami tradisi agama lain secara mendalam dan objektif, bukan hanya agama sendiri. Penelitian ini penting karena: (1) digitalisasi ibadah adalah fenomena universal yang juga relevan bagi Islam; (2) memahami bagaimana Kristen mengevaluasi digital prayer — dengan kriteria teologisnya sendiri — dapat menjadi <em>comparative framework</em> bagi kajian serupa dalam Islam; (3) penelitian seperti ini menunjukkan kemampuan akademik untuk menganalisis tradisi agama lain secara fair dan ilmiah, yang merupakan kompetensi inti seorang sarjana Perbandingan Agama.
+      </div>
+      <div class="tip-box">Ini pertanyaan yang hampir pasti muncul. Jawab dengan yakin dan soroti kontribusi komparatifnya.</div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-kri">13</span>
+      <span class="q-text">Penelitian Anda hanya library research — bagaimana Anda bisa memastikan kesimpulan Anda valid jika tidak ada data lapangan?</span>
+      <span class="prob-badge prob-med">● Sedang</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Validitas dalam penelitian normatif-teologis tidak diukur dengan data lapangan melainkan dengan <em>konsistensi argumentasi teologis</em> dan <em>keterberakaran pada sumber otoritatif</em>. Penelitian ini valid karena: (1) bersumber dari teks otoritatif — Alkitab, Katekismus, Westminster Confession; (2) menggunakan literatur akademik yang telah melalui peer-review; (3) argumennya konsisten dan dapat diverifikasi oleh pembaca yang membaca sumber-sumber yang sama. Ini adalah standar validitas yang diterima dalam studi teologi dan filsafat agama secara internasional.
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-kri">14</span>
+      <span class="q-text">Apakah kesimpulan "valid though limited" itu bukan berarti Anda tidak mengambil posisi? Bukankah penelitian seharusnya punya kesimpulan yang tegas?</span>
+      <span class="prob-badge prob-med">● Sedang</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Justru sebaliknya — "valid though limited" adalah posisi yang sangat tegas. Penelitian ini menolak dua posisi ekstrem: (1) bahwa digital prayer sepenuhnya tidak sah, dan (2) bahwa digital prayer sepenuhnya sama dengan ibadah tradisional. Posisi saya adalah kondisional-normatif: <em>sah apabila memenuhi empat kriteria teologis yang spesifik</em>. Ini bukan posisi yang mengambang, melainkan posisi yang bertanggung jawab secara akademis karena sesuai dengan kompleksitas riil perdebatan teologis Kristen itu sendiri.
+      </div>
+    </div>
+  </div>
+
+  <div class="q-card" onclick="toggleQ(this)">
+    <div class="q-header">
+      <span class="q-badge badge-kri">15</span>
+      <span class="q-text">Apakah temuan Anda tentang Kristen bisa diterapkan untuk mengevaluasi shalat online dalam Islam?</span>
+      <span class="prob-badge prob-low">● Kemungkinan</span>
+      <span class="q-arrow">▶</span>
+    </div>
+    <div class="q-answer">
+      <div class="answer-label">Poin Jawaban</div>
+      <div class="answer-text">
+        Secara langsung tidak bisa, karena teologi Kristen dan fiqh Islam memiliki epistemologi yang berbeda. Namun secara komparatif, <em>model analitisnya</em> bisa diaplikasikan: pertanyaan tentang kehadiran fisik, komunitas, otoritas, dan autentisitas dalam ibadah adalah pertanyaan yang juga relevan dalam Islam — misalnya soal shalat Jumat online atau jamaah virtual. Inilah yang saya maksud dalam bagian Saran: bahwa penelitian ini dapat menjadi model komparatif bagi kajian serupa dalam tradisi agama lain. Penelitian Islam-spesifik tentu harus bertolak dari sumber-sumber normatif Islam sendiri.
+      </div>
+      <div class="tip-box">Pertanyaan ini bisa muncul dari penguji yang berlatar belakang Islam. Jawaban ini menunjukkan Anda sadar batas-batas penelitian sekaligus kontribusi komparatifnya.</div>
+    </div>
+  </div>
+
+</div><!-- end tab-pertanyaan -->
+
+
+<!-- ════════════════════════════════════════════ -->
+<!--  TAB 2: GLOSARIUM                           -->
+<!-- ════════════════════════════════════════════ -->
+<div class="tab-section" id="tab-glosarium">
+
+  <div class="section-title"><span class="icon">📖</span> Glosarium Istilah</div>
+  <div class="section-sub">Istilah-istilah teknis yang digunakan dalam skripsi ini beserta makna dan konteks penggunaannya.</div>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="glosSearch" placeholder="Cari istilah..." oninput="filterGlos()">
+  </div>
+
+  <div class="glos-grid" id="glosGrid">
+
+    <div class="glos-card" data-term="digital prayer">
+      <div class="glos-term">Digital Prayer</div>
+      <div class="glos-origin">Inggris · Istilah inti penelitian</div>
+      <div class="glos-def">Praktik doa yang dilakukan melalui media digital — aplikasi, media sosial, livestreaming, atau platform online — sebagai medium antara manusia dan Tuhan. Mencakup doa individual maupun komunal yang dimediasi teknologi.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Objek utama penelitian. Didefinisikan sejak BAB 1 dan dianalisis secara teologis di BAB 3.</div>
+    </div>
+
+    <div class="glos-card" data-term="networked religion">
+      <div class="glos-term">Networked Religion</div>
+      <div class="glos-origin">Konsep Campbell · Digital Religion Theory</div>
+      <div class="glos-def">Konsep yang dikembangkan Heidi Campbell untuk menggambarkan bagaimana komunitas keagamaan terhubung dan beroperasi melalui jaringan digital. Agama tidak hanya hadir di tempat ibadah fisik tetapi tersebar dalam jaringan koneksi digital yang saling terhubung.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Salah satu dari empat konsep kunci teori Campbell yang digunakan dalam Tahap 1 model analisis integratif.</div>
+    </div>
+
+    <div class="glos-card" data-term="incarnation inkarnasi">
+      <div class="glos-term">Theology of Incarnation</div>
+      <div class="glos-origin">Latin: <em>incarnatio</em> · Teologi Kristen</div>
+      <div class="glos-def">Doktrin bahwa Allah menjadi manusia dalam diri Yesus Kristus (Yohanes 1:14: "Firman itu telah menjadi manusia"). Implikasinya: materialitas dan kehadiran fisik memiliki nilai teologis yang tidak dapat diabaikan dalam ibadah Kristiani.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Salah satu dari empat kriteria teologis untuk mengevaluasi validitas digital prayer. Landasan utama penolakan Katolik terhadap penggantian ibadah sakramental dengan digital.</div>
+    </div>
+
+    <div class="glos-card" data-term="sacrament sakramen sakramental">
+      <div class="glos-term">Sacramental Theology</div>
+      <div class="glos-origin">Latin: <em>sacramentum</em> · Teologi Katolik</div>
+      <div class="glos-def">Pandangan teologis yang menekankan bahwa rahmat Allah disampaikan melalui tanda-tanda fisik yang ditahbiskan oleh gereja (sakramen), khususnya Ekaristi. Mengimplikasikan bahwa kehadiran fisik dalam perayaan sakramen tidak dapat digantikan oleh medium digital.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Dasar teologis mengapa Gereja Katolik paling berhati-hati terhadap digital prayer, dibahas di sub-bab 3.4.1.</div>
+    </div>
+
+    <div class="glos-card" data-term="ecclesiology eklesiologi">
+      <div class="glos-term">Ecclesiology</div>
+      <div class="glos-origin">Yunani: <em>ekklesia</em> (jemaat) + <em>logos</em> · Teologi Sistematis</div>
+      <div class="glos-def">Cabang teologi yang mempelajari hakikat, struktur, fungsi, dan misi gereja. Pertanyaan eklesiologis meliputi: apa itu gereja, siapa anggotanya, bagaimana otoritasnya, dan apa syarat persekutuannya.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Salah satu dari empat kerangka teologis Kristen di BAB 1. Menentukan apakah "berkumpul virtual" bisa disebut gereja.</div>
+    </div>
+
+    <div class="glos-card" data-term="koinonia">
+      <div class="glos-term">Koinonia</div>
+      <div class="glos-origin">Yunani: κοινωνία · Perjanjian Baru</div>
+      <div class="glos-def">Kata Yunani yang berarti persekutuan, komunitas, atau partisipasi bersama. Dalam Perjanjian Baru (Kis. 2:42) menggambarkan persekutuan jemaat mula-mula yang mendalam — berbagi hidup, bukan sekadar kehadiran di satu ruang yang sama.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Digunakan sebagai kriteria evaluatif dalam Tahap 2 analisis: apakah digital prayer memperkuat atau melemahkan koinonia.</div>
+    </div>
+
+    <div class="glos-card" data-term="embodied embodiment">
+      <div class="glos-term">Embodied / Embodiment</div>
+      <div class="glos-origin">Inggris · Filsafat Fenomenologi &amp; Teologi</div>
+      <div class="glos-def">Kondisi manusia sebagai makhluk yang ber-tubuh — pengalaman dan identitas tidak terpisah dari kehadiran fisik. Dalam teologi, embodiment penting karena Allah sendiri "meng-embodied" diri-Nya dalam Inkarnasi. Ibadah yang "embodied" berarti melibatkan kehadiran dan partisipasi fisik nyata.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Konsep kunci dalam argumen keterbatasan digital prayer — digital tidak dapat mereplikasi dimensi embodied dari ibadah.</div>
+    </div>
+
+    <div class="glos-card" data-term="real presence">
+      <div class="glos-term">Real Presence</div>
+      <div class="glos-origin">Teologi Sakramental Katolik</div>
+      <div class="glos-def">Doktrin Katolik bahwa Kristus hadir secara nyata (bukan simbolis) dalam roti dan anggur Ekaristi setelah konsekrasi — dikenal sebagai transubstansiasi. Ini mendasari mengapa Ekaristi tidak bisa dilakukan secara digital: Kristus hadir dalam elemen fisik yang nyata.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Disebutkan dalam konteks sikap Gereja Katolik terhadap digital prayer di sub-bab 3.4.1.</div>
+    </div>
+
+    <div class="glos-card" data-term="digital religion">
+      <div class="glos-term">Digital Religion</div>
+      <div class="glos-origin">Istilah akademik · Campbell (2012)</div>
+      <div class="glos-def">Bidang kajian yang mempelajari bagaimana praktik keagamaan, komunitas, dan identitas terbentuk dan bertransformasi dalam konteks media digital. Tidak sekadar "agama yang menggunakan internet" tetapi bagaimana digital membentuk ulang cara orang beragama.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Kerangka teori utama dari Campbell yang digunakan bersama kerangka teologi Kristen dalam model analisis integratif.</div>
+    </div>
+
+    <div class="glos-card" data-term="normative synthesis normatif">
+      <div class="glos-term">Normative Synthesis</div>
+      <div class="glos-origin">Istilah metodologis penelitian ini</div>
+      <div class="glos-def">Tahap ketiga model analisis integratif. "Normatif" berarti berkaitan dengan standar/norma yang seharusnya — bukan hanya mendeskripsikan apa yang terjadi (deskriptif) tetapi mengevaluasi apakah hal itu sesuai dengan norma teologis. "Sintesis" berarti menggabungkan temuan deskriptif dan evaluatif menjadi kesimpulan terpadu.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Tahap 3 dari model analisis integratif yang menghasilkan kesimpulan "valid though limited".</div>
+    </div>
+
+    <div class="glos-card" data-term="attention economy">
+      <div class="glos-term">Attention Economy</div>
+      <div class="glos-origin">Konsep ekonomi media digital</div>
+      <div class="glos-def">Sistem di mana perhatian (attention) manusia diperlakukan sebagai komoditas yang diperebutkan oleh platform digital. Algoritma dirancang untuk memaksimalkan waktu layar pengguna, bukan untuk kepentingan spiritual mereka. Bertentangan dengan kebutuhan kontemplatif dalam doa.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Disebutkan sebagai tantangan struktural digital prayer — platform yang dirancang untuk distraksi bertentangan dengan spirit kontemplasi.</div>
+    </div>
+
+    <div class="glos-card" data-term="discernment">
+      <div class="glos-term">Spiritual Discernment</div>
+      <div class="glos-origin">Latin: <em>discernere</em> (membedakan) · Spiritualitas Kristen</div>
+      <div class="glos-def">Kemampuan rohani untuk membedakan mana yang dari Allah dan mana yang bukan, mana yang membangun iman dan mana yang tidak. Dalam konteks digital prayer, discernment diperlukan untuk menggunakan teknologi secara bijak tanpa terseret oleh agenda komersial platform.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Disebutkan sebagai kompetensi yang dibutuhkan pengguna digital prayer, terutama dalam konteks Pentakostal.</div>
+    </div>
+
+    <div class="glos-card" data-term="valid though limited">
+      <div class="glos-term">Valid Though Limited</div>
+      <div class="glos-origin">Rumusan peneliti · Kesimpulan utama</div>
+      <div class="glos-def">Frasa kunci kesimpulan penelitian ini. "Valid" — sah secara teologis karena memenuhi esensi doa sebagai komunikasi iman dengan Tuhan. "Limited" — terbatas karena tidak dapat mereplikasi sepenuhnya dimensi sakramental, embodied, dan komunal ibadah tradisional. Kesimpulan ini berlaku kondisional: hanya ketika empat kriteria teologis terpenuhi.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Frasa ini muncul di BAB 3 (benang merah 3.3) dan menjadi jawaban atas Rumusan Masalah 1 di BAB 4.</div>
+    </div>
+
+    <div class="glos-card" data-term="liturgy liturgi">
+      <div class="glos-term">Liturgy / Liturgical</div>
+      <div class="glos-origin">Yunani: <em>leitourgia</em> (pelayanan publik)</div>
+      <div class="glos-def">Tata cara ibadah resmi gereja yang terstruktur — doa, bacaan, nyanyian, dan ritus yang dilaksanakan sesuai kalender gerejawi. Teologi liturgis menekankan bahwa ibadah bukan ekspresi spontan individu, melainkan tindakan resmi komunitas gereja yang teratur.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Dipakai terutama dalam konteks Katolik (Liturgy of the Hours, Ekaristi) sebagai standar yang tidak dapat digantikan oleh ibadah digital.</div>
+    </div>
+
+    <div class="glos-card" data-term="pentecostal pentakostal">
+      <div class="glos-term">Pentecostalism</div>
+      <div class="glos-origin">Gerakan Kristen abad ke-20</div>
+      <div class="glos-def">Tradisi Kristen yang menekankan pengalaman langsung dengan Roh Kudus, karunia rohani (bahasa roh, nubuat, kesembuhan), dan misi global. Berasal dari kebangunan rohani Azusa Street (1906). Cenderung paling terbuka terhadap inovasi teknologi karena pandangannya tentang Roh yang bekerja melampaui batas fisik.</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Salah satu dari tiga denominasi yang dianalisis di sub-bab 3.4 — dinilai paling terbuka terhadap digital prayer.</div>
+    </div>
+
+    <div class="glos-card" data-term="freemium subscription">
+      <div class="glos-term">Freemium Model</div>
+      <div class="glos-origin">Inggris · Ekonomi digital</div>
+      <div class="glos-def">Model bisnis di mana layanan dasar gratis tetapi fitur premium berbayar. Hampir semua aplikasi doa digital (Pray.com, Hallow, Abide) menggunakan model ini. Relevan secara teologis karena menimbulkan pertanyaan: apakah akses spiritual seharusnya berbayar?</div>
+      <div class="glos-in-skripsi"><strong>Dalam skripsi:</strong> Disebutkan dalam tabel analisis komparatif aplikasi doa digital di BAB 2.</div>
+    </div>
+
+  </div><!-- end glos-grid -->
+</div><!-- end tab-glosarium -->
+
+</main>
+
+<footer>
+  Dokumen persiapan sidang · Sigap Dwi Aminullah · Perbandingan Agama · Universitas Darussalam Gontor
+</footer>
+
+<script>
+function showTab(name) {
+  document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-pill').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleQ(card) {
+  card.classList.toggle('open');
+}
+
+function filterGlos() {
+  const q = document.getElementById('glosSearch').value.toLowerCase();
+  document.querySelectorAll('.glos-card').forEach(card => {
+    const terms = card.getAttribute('data-term');
+    const text = card.textContent.toLowerCase();
+    card.style.display = (terms.includes(q) || text.includes(q)) ? '' : 'none';
+  });
+}
+</script>
+
+</body>
+</html>

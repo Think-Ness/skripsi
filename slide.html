@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide Sidang — Sigap Dwi Aminullah</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1208;
+  --gold: #b8860b;
+  --gold-light: #f0d080;
+  --gold-dim: rgba(184,134,11,0.15);
+  --cream: #faf6ee;
+  --paper: #f4ede0;
+  --muted: #8a7a60;
+  --border: #d4c4a0;
+  --red: #8b2020;
+  --green: #1e5c2e;
+  --blue: #1a3a5c;
+  --slide-w: 900px;
+  --slide-h: 506px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #2a2015;
+  color: var(--ink);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  width: 100%;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.topbar-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--cream);
+  font-size: 13px;
+  font-style: italic;
+  opacity: 0.8;
+}
+.topbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Language toggle */
+.lang-toggle {
+  display: flex;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px;
+  padding: 3px;
+  gap: 2px;
+}
+.lang-btn {
+  padding: 4px 14px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: rgba(250,246,238,0.5);
+  transition: all 0.2s;
+}
+.lang-btn.active {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+/* Slide counter */
+.slide-counter {
+  font-size: 12px;
+  color: rgba(250,246,238,0.5);
+  min-width: 60px;
+  text-align: right;
+}
+
+/* ── SLIDE STAGE ── */
+.stage {
+  width: 100%;
+  max-width: var(--slide-w);
+  margin: 24px auto 0;
+  padding: 0 16px;
+}
+
+.slide-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: var(--cream);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* ── SLIDES ── */
+.slide {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+}
+.slide.active { display: flex; }
+
+/* ══ SLIDE TYPES ══ */
+
+/* COVER */
+.slide-cover {
+  background: var(--ink);
+  padding: 5% 7%;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.slide-cover::before {
+  content:'';
+  position:absolute;
+  top:-10%; right:-8%;
+  width:40%; height:80%;
+  border-radius:50%;
+  border:5vw solid var(--gold-dim);
+}
+.slide-cover::after {
+  content:'';
+  position:absolute;
+  bottom:-10%; left:5%;
+  width:20%; height:40%;
+  border-radius:50%;
+  border:3vw solid var(--gold-dim);
+}
+.cover-label {
+  font-size: clamp(8px,1.1vw,11px);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 2%;
+}
+.cover-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px,2.6vw,26px);
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 1.5%;
+  max-width: 80%;
+}
+.cover-title em {
+  font-style: italic;
+  color: var(--gold-light);
+}
+.cover-divider {
+  width: 48px;
+  height: 2px;
+  background: var(--gold);
+  margin: 2% 0;
+}
+.cover-meta {
+  font-size: clamp(9px,1.1vw,12px);
+  color: rgba(250,246,238,0.55);
+  line-height: 1.8;
+}
+.cover-badge {
+  position: absolute;
+  bottom: 6%;
+  right: 6%;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold);
+  border-radius: 6px;
+  padding: 2% 3%;
+  font-size: clamp(8px,0.9vw,10px);
+  color: var(--gold-light);
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* CONTENT SLIDE BASE */
+.slide-content {
+  background: var(--cream);
+  padding: 4% 6%;
+  flex-direction: column;
+}
+.slide-header {
+  margin-bottom: 3%;
+}
+.slide-tag {
+  font-size: clamp(7px,0.85vw,9px);
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 1%;
+}
+.slide-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(14px,2vw,20px);
+  color: var(--ink);
+  line-height: 1.25;
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 2%;
+}
+
+/* DARK CONTENT SLIDE */
+.slide-dark {
+  background: var(--ink);
+}
+.slide-dark .slide-title { color: var(--cream); border-color: var(--gold); }
+.slide-dark .slide-tag { color: var(--gold-light); }
+
+/* ── LAYOUT HELPERS ── */
+.cols-2 { display:grid; grid-template-columns:1fr 1fr; gap:3%; flex:1; }
+.cols-3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:2.5%; flex:1; }
+.col-6040 { display:grid; grid-template-columns:1.4fr 1fr; gap:3%; flex:1; }
+
+/* ── COMPONENTS ── */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4% 5%;
+  font-size: clamp(8px,1.05vw,11px);
+  line-height: 1.6;
+  color: #2a2015;
+}
+.card-dark {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 4% 5%;
+  font-size: clamp(8px,1.05vw,11px);
+  line-height: 1.6;
+  color: rgba(250,246,238,0.85);
+}
+.card-title {
+  font-weight: 600;
+  font-size: clamp(8px,1.1vw,11px);
+  color: var(--ink);
+  margin-bottom: 3%;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.card-dark .card-title { color: var(--gold-light); }
+
+.num-badge {
+  width: clamp(16px,2vw,22px);
+  height: clamp(16px,2vw,22px);
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--ink);
+  font-size: clamp(7px,0.85vw,9px);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.bullet-list {
+  list-style: none;
+  font-size: clamp(8px,1vw,10.5px);
+  line-height: 1.7;
+}
+.bullet-list li {
+  padding-left: 12px;
+  position: relative;
+  margin-bottom: 1%;
+}
+.bullet-list li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+.highlight-box {
+  background: #fffbf0;
+  border: 1.5px solid var(--gold);
+  border-radius: 6px;
+  padding: 3% 4%;
+  font-size: clamp(8px,1vw,10.5px);
+  line-height: 1.65;
+  color: #5c4a1a;
+}
+.highlight-box strong {
+  display: block;
+  font-size: clamp(7px,0.85vw,9px);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2%;
+}
+
+.dark-highlight {
+  background: rgba(184,134,11,0.12);
+  border: 1px solid rgba(184,134,11,0.3);
+  border-radius: 6px;
+  padding: 3% 4%;
+  font-size: clamp(8px,1vw,10.5px);
+  line-height: 1.65;
+  color: var(--gold-light);
+}
+
+.pill {
+  display: inline-block;
+  padding: 1.5% 4%;
+  border-radius: 20px;
+  font-size: clamp(7px,0.8vw,9px);
+  font-weight: 600;
+}
+.pill-gold { background: #fff0d0; color: #8b5e00; }
+.pill-green { background: #e8f4e8; color: var(--green); }
+.pill-blue { background: #e8eaf6; color: #3949ab; }
+.pill-red { background: #fce4ec; color: #c62828; }
+
+/* Flow arrows */
+.flow-wrap {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex: 1;
+}
+.flow-box {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 3% 3%;
+  font-size: clamp(7.5px,0.95vw,10px);
+  line-height: 1.6;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.flow-box-dark {
+  flex: 1;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  padding: 3% 3%;
+  font-size: clamp(7.5px,0.95vw,10px);
+  line-height: 1.6;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: rgba(250,246,238,0.85);
+}
+.flow-arrow {
+  font-size: clamp(12px,1.5vw,18px);
+  color: var(--gold);
+  padding: 0 1%;
+  display: flex;
+  align-items: center;
+}
+.flow-num {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(16px,2.2vw,24px);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 3%;
+}
+.flow-label {
+  font-weight: 600;
+  font-size: clamp(8px,1vw,11px);
+  color: var(--ink);
+  margin-bottom: 2%;
+}
+.flow-box-dark .flow-label { color: var(--cream); }
+.flow-sub {
+  font-size: clamp(7px,0.85vw,9px);
+  color: var(--muted);
+  line-height: 1.5;
+}
+.flow-box-dark .flow-sub { color: rgba(250,246,238,0.5); }
+
+/* Big stat */
+.big-stat {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(24px,3.5vw,42px);
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 1%;
+}
+
+/* Denom cards */
+.denom-row { display:flex; gap:2%; flex:1; }
+.denom-card {
+  flex:1;
+  border-radius:6px;
+  padding:4% 4%;
+  display:flex;
+  flex-direction:column;
+}
+.denom-catholic { background:#fff8f0; border:1.5px solid #d4956e; }
+.denom-protestant { background:#f0f4ff; border:1.5px solid #7090d0; }
+.denom-pentecostal { background:#f4fff0; border:1.5px solid #70b870; }
+.denom-head {
+  font-weight:700;
+  font-size:clamp(8px,1vw,11px);
+  margin-bottom:2%;
+  display:flex;
+  align-items:center;
+  gap:5px;
+}
+.denom-catholic .denom-head { color:#8b4020; }
+.denom-protestant .denom-head { color:#2040a0; }
+.denom-pentecostal .denom-head { color:#207020; }
+.denom-body {
+  font-size:clamp(7px,0.85vw,9.5px);
+  line-height:1.65;
+  color:#2a2015;
+  flex:1;
+}
+.denom-verdict {
+  margin-top:3%;
+  font-size:clamp(7px,0.8vw,9px);
+  font-weight:600;
+  padding:2% 3%;
+  border-radius:4px;
+  text-align:center;
+}
+.denom-catholic .denom-verdict { background:#ffe8d8; color:#8b4020; }
+.denom-protestant .denom-verdict { background:#dce4ff; color:#2040a0; }
+.denom-pentecostal .denom-verdict { background:#d8f8d0; color:#207020; }
+
+/* Criteria list */
+.criteria-item {
+  display:flex;
+  align-items:flex-start;
+  gap:3%;
+  padding:2.5% 0;
+  border-bottom:1px solid var(--border);
+  font-size:clamp(8px,1vw,10.5px);
+  line-height:1.55;
+}
+.criteria-item:last-child { border-bottom:none; }
+.criteria-icon {
+  font-size:clamp(12px,1.5vw,16px);
+  flex-shrink:0;
+  margin-top:0.5%;
+}
+
+/* Conclusion layout */
+.concl-wrap {
+  display:flex;
+  flex-direction:column;
+  gap:2.5%;
+  flex:1;
+}
+.concl-rm {
+  background:white;
+  border-radius:6px;
+  padding:3% 4%;
+  border-left:3px solid var(--gold);
+  font-size:clamp(8px,0.95vw,10.5px);
+  line-height:1.65;
+  flex:1;
+}
+.concl-rm-label {
+  font-size:clamp(7px,0.8vw,9px);
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:2%;
+}
+
+/* ── NAVIGATION ── */
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px 0 24px;
+}
+.nav-btn {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(250,246,238,0.1);
+  border: 1.5px solid rgba(250,246,238,0.2);
+  color: var(--cream);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+.nav-btn:disabled { opacity: 0.3; cursor: default; }
+
+.dots-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(250,246,238,0.2);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.dot.active {
+  background: var(--gold);
+  width: 18px;
+  border-radius: 3px;
+}
+
+/* Thumbnail bar */
+.thumb-bar {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 20px;
+  overflow-x: auto;
+  max-width: var(--slide-w);
+  margin: 0 auto;
+  width: 100%;
+}
+.thumb {
+  flex-shrink: 0;
+  width: 90px;
+  height: 51px;
+  border-radius: 5px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  opacity: 0.5;
+  transition: all 0.2s;
+  position: relative;
+  background: var(--cream);
+}
+.thumb.active { border-color: var(--gold); opacity: 1; }
+.thumb:hover { opacity: 0.85; }
+.thumb-num {
+  position: absolute;
+  bottom: 2px; right: 4px;
+  font-size: 8px;
+  color: rgba(0,0,0,0.4);
+  font-weight: 600;
+}
+
+/* Keyboard hint */
+.kbd-hint {
+  font-size: 11px;
+  color: rgba(250,246,238,0.3);
+  text-align: center;
+  padding-bottom: 12px;
+}
+.kbd { display:inline-block; background:rgba(255,255,255,0.1); border-radius:3px; padding:1px 5px; font-size:10px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span class="topbar-title">Sidang Munaqosyah · Perbandingan Agama · Universitas Darussalam Gontor</span>
+  <div class="topbar-controls">
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btnEN" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btnID" onclick="setLang('id')">ID</button>
+    </div>
+    <span class="slide-counter" id="counterDisplay">1 / 10</span>
+  </div>
+</div>
+
+<!-- STAGE -->
+<div class="stage">
+<div class="slide-wrapper">
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 1: COVER                            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-cover active" data-index="0">
+  <div class="cover-label" data-en="Undergraduate Thesis · Comparative Study of Religions" data-id="Skripsi · Perbandingan Agama">Undergraduate Thesis · Comparative Study of Religions</div>
+  <div class="cover-title" data-en="The Digitalization of Prayer<br>from a <em>Christian Theological</em> Perspective:<br>Between Innovation and Tradition" data-id="Digitalisasi Doa dalam Perspektif<br><em>Teologi Kristen:</em><br>Antara Inovasi dan Tradisi">
+    The Digitalization of Prayer<br>from a <em>Christian Theological</em> Perspective:<br>Between Innovation and Tradition
+  </div>
+  <div class="cover-divider"></div>
+  <div class="cover-meta">
+    <span data-en="Sigap Dwi Aminullah · NIM. 43.2022.212199" data-id="Sigap Dwi Aminullah · NIM. 43.2022.212199">Sigap Dwi Aminullah · NIM. 43.2022.212199</span><br>
+    <span data-en="Faculty of Ushuluddin · Universitas Darussalam Gontor" data-id="Fakultas Ushuluddin · Universitas Darussalam Gontor">Faculty of Ushuluddin · Universitas Darussalam Gontor</span>
+  </div>
+  <div class="cover-badge">
+    <div data-en="Supervisor" data-id="Pembimbing">Supervisor</div>
+    <div style="color:var(--cream);font-size:clamp(8px,0.9vw,10px);" data-en="Examined by the Academic Committee" data-id="Diuji oleh Tim Penguji">Examined by the Academic Committee</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 2: OUTLINE                          -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-content" data-index="1">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Presentation Overview" data-id="Alur Presentasi">Presentation Overview</div>
+    <div class="slide-title" data-en="Outline" data-id="Sistematika Presentasi">Outline</div>
+  </div>
+  <div class="cols-2" style="flex:1;">
+    <div style="display:flex;flex-direction:column;gap:2%;">
+      <div class="card" style="flex:1;">
+        <div class="card-title"><span class="num-badge">1</span> <span data-en="Background & Problem" data-id="Latar Belakang & Masalah">Background & Problem</span></div>
+        <ul class="bullet-list">
+          <li data-en="Phenomenon of digital prayer" data-id="Fenomena doa digital">Phenomenon of digital prayer</li>
+          <li data-en="Theological gap in literature" data-id="Celah teologis dalam literatur">Theological gap in literature</li>
+          <li data-en="Two research questions" data-id="Dua rumusan masalah">Two research questions</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="card-title"><span class="num-badge">2</span> <span data-en="Theoretical Framework" data-id="Kerangka Teori">Theoretical Framework</span></div>
+        <ul class="bullet-list">
+          <li data-en="Campbell's digital religion theory" data-id="Teori digital religion Campbell">Campbell's digital religion theory</li>
+          <li data-en="Christian theological criteria" data-id="Kriteria teologi Kristen">Christian theological criteria</li>
+          <li data-en="Integrative analysis model" data-id="Model analisis integratif">Integrative analysis model</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="card-title"><span class="num-badge">3</span> <span data-en="Digital Prayer Landscape" data-id="Lanskap Doa Digital">Digital Prayer Landscape</span></div>
+        <ul class="bullet-list">
+          <li data-en="Forms & platforms" data-id="Bentuk & platform">Forms & platforms</li>
+          <li data-en="COVID-19 as catalyst" data-id="COVID-19 sebagai katalis">COVID-19 as catalyst</li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:2%;">
+      <div class="card" style="flex:1;">
+        <div class="card-title"><span class="num-badge">4</span> <span data-en="Theological Analysis" data-id="Analisis Teologis">Theological Analysis</span></div>
+        <ul class="bullet-list">
+          <li data-en="Communication, presence & sacredness" data-id="Komunikasi, kehadiran & kekudusan">Communication, presence & sacredness</li>
+          <li data-en="Validity & authority" data-id="Validitas & otoritas">Validity & authority</li>
+          <li data-en="Denominational responses" data-id="Respons denominasional">Denominational responses</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="card-title"><span class="num-badge">5</span> <span data-en="Findings & Conclusions" data-id="Temuan & Kesimpulan">Findings & Conclusions</span></div>
+        <ul class="bullet-list">
+          <li data-en="Answer to RQ1: validity" data-id="Jawaban RM1: validitas">Answer to RQ1: validity</li>
+          <li data-en="Answer to RQ2: perspectives" data-id="Jawaban RM2: perspektif">Answer to RQ2: perspectives</li>
+          <li data-en="Suggestions for future research" data-id="Saran penelitian lanjutan">Suggestions for future research</li>
+        </ul>
+      </div>
+      <div class="highlight-box" style="flex:1;">
+        <strong data-en="Key Thesis" data-id="Tesis Utama">Key Thesis</strong>
+        <span data-en="Digital prayer is <b>valid though limited</b> — theologically legitimate when four specific criteria are fulfilled, but unable to fully replace embodied worship." data-id="Doa digital bersifat <b>valid though limited</b> — sah secara teologis ketika empat kriteria spesifik terpenuhi, namun tidak dapat sepenuhnya menggantikan ibadah yang embodied.">Digital prayer is <b>valid though limited</b> — theologically legitimate when four specific criteria are fulfilled, but unable to fully replace embodied worship.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 3: BACKGROUND & PROBLEM             -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-dark" style="padding:4% 6%;flex-direction:column;" data-index="2">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Chapter I" data-id="Bab I">Chapter I</div>
+    <div class="slide-title" data-en="Background & Research Problem" data-id="Latar Belakang & Rumusan Masalah">Background & Research Problem</div>
+  </div>
+  <div class="col-6040" style="flex:1;">
+    <div style="display:flex;flex-direction:column;gap:3%;">
+      <div class="card-dark" style="flex:1;">
+        <div class="card-title" data-en="📱 The Phenomenon" data-id="📱 Fenomena">📱 The Phenomenon</div>
+        <ul class="bullet-list" style="color:rgba(250,246,238,0.8)">
+          <li data-en="Prayer apps, livestream worship, social media prayer groups now widespread" data-id="Aplikasi doa, livestream ibadah, komunitas doa di media sosial kini tersebar luas">Prayer apps, livestream worship, social media prayer groups now widespread</li>
+          <li data-en="COVID-19 accelerated adoption — 90% of congregations moved online" data-id="COVID-19 mempercepat adopsi — 90% jemaat beralih ke online">COVID-19 accelerated adoption — 90% of congregations moved online</li>
+          <li data-en="Technology mediates what was once exclusively embodied practice" data-id="Teknologi memediasi apa yang dulunya eksklusif bersifat fisik">Technology mediates what was once exclusively embodied practice</li>
+        </ul>
+      </div>
+      <div class="card-dark" style="flex:1;">
+        <div class="card-title" data-en="🔍 The Gap" data-id="🔍 Celah Penelitian">🔍 The Gap</div>
+        <ul class="bullet-list" style="color:rgba(250,246,238,0.8)">
+          <li data-en="Existing studies mostly sociological — lack theological evaluation" data-id="Studi yang ada kebanyakan sosiologis — kurang evaluasi teologis">Existing studies mostly sociological — lack theological evaluation</li>
+          <li data-en="No systematic normative assessment from Christian doctrine" data-id="Belum ada penilaian normatif sistematis dari doktrin Kristen">No systematic normative assessment from Christian doctrine</li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3%;">
+      <div class="dark-highlight" style="flex:1;">
+        <div style="font-size:clamp(7px,0.8vw,9px);letter-spacing:2px;text-transform:uppercase;margin-bottom:3%;font-weight:600;" data-en="Research Question 1" data-id="Rumusan Masalah 1">Research Question 1</div>
+        <div style="font-size:clamp(9px,1.1vw,12px);line-height:1.6;" data-en="Can online prayer be considered a <strong>valid form of worship</strong> according to Christian teachings?" data-id="Apakah doa online dapat dianggap sebagai bentuk ibadah yang <strong>sah</strong> menurut ajaran Kristen?">Can online prayer be considered a <strong>valid form of worship</strong> according to Christian teachings?</div>
+      </div>
+      <div class="dark-highlight" style="flex:1;">
+        <div style="font-size:clamp(7px,0.8vw,9px);letter-spacing:2px;text-transform:uppercase;margin-bottom:3%;font-weight:600;" data-en="Research Question 2" data-id="Rumusan Masalah 2">Research Question 2</div>
+        <div style="font-size:clamp(9px,1.1vw,12px);line-height:1.6;" data-en="What are <strong>Christian theological perspectives</strong> on the practice of prayer through digital media?" data-id="Bagaimana <strong>perspektif teologi Kristen</strong> terhadap praktik doa melalui media digital?">What are <strong>Christian theological perspectives</strong> on the practice of prayer through digital media?</div>
+      </div>
+      <div class="card-dark" style="flex:1;text-align:center;justify-content:center;display:flex;flex-direction:column;align-items:center;">
+        <div class="big-stat">Library<br>Research</div>
+        <div style="font-size:clamp(7px,0.85vw,9px);color:rgba(250,246,238,0.5);" data-en="Normative-theological approach · Qualitative" data-id="Pendekatan normatif-teologis · Kualitatif">Normative-theological approach · Qualitative</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 4: THEORETICAL FRAMEWORK            -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-content" data-index="3">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Chapter I · Theoretical Framework" data-id="Bab I · Kerangka Teori">Chapter I · Theoretical Framework</div>
+    <div class="slide-title" data-en="Integrative Analysis Model" data-id="Model Analisis Integratif">Integrative Analysis Model</div>
+  </div>
+  <div style="flex:1;display:flex;flex-direction:column;gap:3%;">
+    <div class="flow-wrap">
+      <div class="flow-box">
+        <div style="font-size:clamp(7px,0.8vw,9px);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:3%;" data-en="INPUT" data-id="INPUT">INPUT</div>
+        <div class="flow-num">✦</div>
+        <div class="flow-label" data-en="Digital Prayer Practice" data-id="Praktik Doa Digital">Digital Prayer Practice</div>
+        <div class="flow-sub" data-en="Empirical phenomenon" data-id="Fenomena empiris">Empirical phenomenon</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="background:#fff8e8;border-color:#d4a030;">
+        <div style="font-size:clamp(7px,0.8vw,9px);letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3%;" data-en="STAGE 1" data-id="TAHAP 1">STAGE 1</div>
+        <div class="flow-num">1</div>
+        <div class="flow-label" data-en="Description" data-id="Deskripsi">Description</div>
+        <div class="flow-sub" data-en="Campbell's Digital Religion Theory" data-id="Teori Digital Religion Campbell">Campbell's Digital Religion Theory</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="background:#fff8e8;border-color:#d4a030;">
+        <div style="font-size:clamp(7px,0.8vw,9px);letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3%;" data-en="STAGE 2" data-id="TAHAP 2">STAGE 2</div>
+        <div class="flow-num">2</div>
+        <div class="flow-label" data-en="Theological Evaluation" data-id="Evaluasi Teologis">Theological Evaluation</div>
+        <div class="flow-sub" data-en="4 theological criteria" data-id="4 kriteria teologis">4 theological criteria</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box" style="background:#1a1208;border-color:var(--gold);">
+        <div style="font-size:clamp(7px,0.8vw,9px);letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3%;" data-en="STAGE 3" data-id="TAHAP 3">STAGE 3</div>
+        <div class="flow-num" style="color:var(--gold-light);">3</div>
+        <div class="flow-label" style="color:var(--cream);" data-en="Normative Synthesis" data-id="Sintesis Normatif">Normative Synthesis</div>
+        <div class="flow-sub" style="color:rgba(250,246,238,0.5);" data-en="Conclusions" data-id="Kesimpulan">Conclusions</div>
+      </div>
+    </div>
+    <div class="cols-2" style="flex:1;">
+      <div class="card">
+        <div class="card-title" data-en="Campbell's 4 Key Concepts (Stage 1)" data-id="4 Konsep Kunci Campbell (Tahap 1)">Campbell's 4 Key Concepts (Stage 1)</div>
+        <ul class="bullet-list">
+          <li data-en="<strong>Networked Religion</strong> — religious community in digital networks" data-id="<strong>Networked Religion</strong> — komunitas agama dalam jaringan digital"><strong>Networked Religion</strong> — religious community in digital networks</li>
+          <li data-en="<strong>Convergence</strong> — merging offline & online religious practice" data-id="<strong>Convergence</strong> — peleburan praktik religius offline & online"><strong>Convergence</strong> — merging offline & online religious practice</li>
+          <li data-en="<strong>Shaping Technology</strong> — communities shape how tech is used" data-id="<strong>Shaping Technology</strong> — komunitas membentuk cara penggunaan teknologi"><strong>Shaping Technology</strong> — communities shape how tech is used</li>
+          <li data-en="<strong>Online/Offline Integration</strong> — both spaces inform each other" data-id="<strong>Online/Offline Integration</strong> — kedua ruang saling mempengaruhi"><strong>Online/Offline Integration</strong> — both spaces inform each other</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title" data-en="4 Theological Criteria (Stage 2)" data-id="4 Kriteria Teologis (Tahap 2)">4 Theological Criteria (Stage 2)</div>
+        <ul class="bullet-list">
+          <li data-en="Authentic personal communication with God" data-id="Komunikasi personal autentik dengan Tuhan">Authentic personal communication with God</li>
+          <li data-en="Respect for the Incarnational principle (John 1:14)" data-id="Menghormati prinsip Inkarnasi (Yoh 1:14)">Respect for the Incarnational principle (John 1:14)</li>
+          <li data-en="Building genuine ecclesial community (koinonia)" data-id="Membangun komunitas eklesiologis yang autentik (koinonia)">Building genuine ecclesial community (koinonia)</li>
+          <li data-en="Submission to ecclesial authority & Scripture" data-id="Tunduk pada otoritas gereja & kebenaran Alkitab">Submission to ecclesial authority & Scripture</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 5: DIGITAL PRAYER LANDSCAPE         -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-content" data-index="4">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Chapter II" data-id="Bab II">Chapter II</div>
+    <div class="slide-title" data-en="The Landscape of Digital Prayer" data-id="Lanskap Doa Digital">The Landscape of Digital Prayer</div>
+  </div>
+  <div class="cols-2" style="flex:1;">
+    <div style="display:flex;flex-direction:column;gap:3%;">
+      <div class="card" style="flex:1.2;">
+        <div class="card-title" data-en="📱 Forms & Platforms" data-id="📱 Bentuk & Platform">📱 Forms & Platforms</div>
+        <ul class="bullet-list">
+          <li data-en="<strong>Mobile Prayer Apps</strong> — Hallow, Pray.com, Abide, Echo Prayer" data-id="<strong>Aplikasi Doa Mobile</strong> — Hallow, Pray.com, Abide, Echo Prayer"><strong>Mobile Prayer Apps</strong> — Hallow, Pray.com, Abide, Echo Prayer</li>
+          <li data-en="<strong>Social Media</strong> — Facebook groups, Instagram, TikTok devotionals" data-id="<strong>Media Sosial</strong> — grup Facebook, Instagram, konten devosi TikTok"><strong>Social Media</strong> — Facebook groups, Instagram, TikTok devotionals</li>
+          <li data-en="<strong>Livestream Worship</strong> — YouTube, Zoom, church platforms" data-id="<strong>Ibadah Livestream</strong> — YouTube, Zoom, platform gereja"><strong>Livestream Worship</strong> — YouTube, Zoom, church platforms</li>
+          <li data-en="<strong>Online Prayer Walls</strong> — church websites, prayer request boards" data-id="<strong>Prayer Wall Online</strong> — website gereja, papan permintaan doa"><strong>Online Prayer Walls</strong> — church websites, prayer request boards</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="card-title" data-en="⚡ COVID-19 as Catalyst" data-id="⚡ COVID-19 sebagai Katalis">⚡ COVID-19 as Catalyst</div>
+        <ul class="bullet-list">
+          <li data-en="Churches forced to shift worship entirely online" data-id="Gereja terpaksa memindahkan seluruh ibadah ke online">Churches forced to shift worship entirely online</li>
+          <li data-en="Accelerated adoption of tools already in development" data-id="Mempercepat adopsi alat yang sudah dikembangkan">Accelerated adoption of tools already in development</li>
+          <li data-en="Forced theological discernment at institutional level" data-id="Memaksa discernment teologis di tingkat institusional">Forced theological discernment at institutional level</li>
+        </ul>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:3%;">
+      <div class="card" style="flex:1;">
+        <div class="card-title" data-en="✅ Advantages" data-id="✅ Keunggulan">✅ Advantages</div>
+        <ul class="bullet-list">
+          <li data-en="Accessibility across geography & mobility" data-id="Aksesibilitas lintas geografi & mobilitas">Accessibility across geography & mobility</li>
+          <li data-en="Community building beyond physical boundaries" data-id="Membangun komunitas melampaui batas fisik">Community building beyond physical boundaries</li>
+          <li data-en="Resource abundance for spiritual formation" data-id="Kelimpahan sumber daya untuk pembentukan spiritual">Resource abundance for spiritual formation</li>
+        </ul>
+      </div>
+      <div class="card" style="flex:1;">
+        <div class="card-title" data-en="⚠️ Challenges" data-id="⚠️ Tantangan">⚠️ Challenges</div>
+        <ul class="bullet-list">
+          <li data-en="Authenticity & spiritual depth questioned" data-id="Autentisitas & kedalaman spiritual dipertanyakan">Authenticity & spiritual depth questioned</li>
+          <li data-en="Embodiment & physical presence diminished" data-id="Embodiment & kehadiran fisik berkurang">Embodiment & physical presence diminished</li>
+          <li data-en="Attention economy undermines contemplation" data-id="Attention economy merusak kontemplasi">Attention economy undermines contemplation</li>
+          <li data-en="Commercialization risks" data-id="Risiko komersialisasi">Commercialization risks</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 6: THEOLOGICAL ANALYSIS             -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-dark" style="padding:4% 6%;flex-direction:column;" data-index="5">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Chapter III · Theological Analysis" data-id="Bab III · Analisis Teologis">Chapter III · Theological Analysis</div>
+    <div class="slide-title" data-en="Three Dimensions of Theological Evaluation" data-id="Tiga Dimensi Evaluasi Teologis">Three Dimensions of Theological Evaluation</div>
+  </div>
+  <div class="cols-3" style="flex:1;">
+    <div class="card-dark">
+      <div class="card-title">🗣️ <span data-en="Communication & Presence" data-id="Komunikasi & Kehadiran">Communication & Presence</span></div>
+      <ul class="bullet-list" style="color:rgba(250,246,238,0.8)">
+        <li data-en="Prayer as <em>personal divine encounter</em> (Bounds)" data-id="Doa sebagai <em>perjumpaan personal ilahi</em> (Bounds)">Prayer as <em>personal divine encounter</em> (Bounds)</li>
+        <li data-en="Digital mediation: sensory, social & spiritual presence (Hutchings)" data-id="Mediasi digital: sensory, social & spiritual presence (Hutchings)">Digital mediation: sensory, social & spiritual presence (Hutchings)</li>
+        <li data-en="Sacredness in digital space is possible but requires intentionality" data-id="Kekudusan di ruang digital mungkin tetapi membutuhkan intensionalitas">Sacredness in digital space is possible but requires intentionality</li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <div class="card-title">⚖️ <span data-en="Validity & Authority" data-id="Validitas & Otoritas">Validity & Authority</span></div>
+      <ul class="bullet-list" style="color:rgba(250,246,238,0.8)">
+        <li data-en="Validity = intentionality + community + ecclesial grounding" data-id="Validitas = intensionalitas + komunitas + landasan eklesial">Validity = intentionality + community + ecclesial grounding</li>
+        <li data-en="Neither fully valid nor fully invalid — <strong>conditional</strong>" data-id="Tidak sepenuhnya sah maupun tidak sah — <strong>kondisional</strong>">Neither fully valid nor fully invalid — <strong>conditional</strong></li>
+        <li data-en="Digital prayer as transformation, not mere substitution" data-id="Doa digital sebagai transformasi, bukan sekadar substitusi">Digital prayer as transformation, not mere substitution</li>
+      </ul>
+    </div>
+    <div class="card-dark">
+      <div class="card-title">🔄 <span data-en="Spiritual Transformation" data-id="Transformasi Spiritual">Spiritual Transformation</span></div>
+      <ul class="bullet-list" style="color:rgba(250,246,238,0.8)">
+        <li data-en="Digital tools can facilitate consistent spiritual discipline" data-id="Alat digital dapat memfasilitasi disiplin rohani yang konsisten">Digital tools can facilitate consistent spiritual discipline</li>
+        <li data-en="Risk: attention economy forms habits of distraction, not contemplation" data-id="Risiko: attention economy membentuk kebiasaan distraksi, bukan kontemplasi">Risk: attention economy forms habits of distraction, not contemplation</li>
+        <li data-en="Digital community supplements but cannot replace embodied church" data-id="Komunitas digital melengkapi tetapi tidak dapat menggantikan gereja yang embodied">Digital community supplements but cannot replace embodied church</li>
+      </ul>
+    </div>
+  </div>
+  <div class="dark-highlight" style="margin-top:3%;">
+    <span data-en="<strong>Researcher's synthesis:</strong> The three dimensions above lead to one integrative conclusion — digital prayer can be theologically <em>valid though limited</em>, functioning as a legitimate complement to, not replacement of, embodied worship." data-id="<strong>Sintesis peneliti:</strong> Ketiga dimensi di atas mengarah pada satu kesimpulan integratif — doa digital dapat <em>valid though limited</em> secara teologis, berfungsi sebagai komplemen yang sah, bukan pengganti, ibadah yang embodied."><strong>Researcher's synthesis:</strong> The three dimensions above lead to one integrative conclusion — digital prayer can be theologically <em>valid though limited</em>, functioning as a legitimate complement to, not replacement of, embodied worship.</span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 7: DENOMINATIONAL RESPONSES         -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-content" data-index="6">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Chapter III · Sub-section 3.4" data-id="Bab III · Sub-bab 3.4">Chapter III · Sub-section 3.4</div>
+    <div class="slide-title" data-en="Christian Denominational Responses to Digital Prayer" data-id="Respons Denominasi Kristen terhadap Doa Digital">Christian Denominational Responses to Digital Prayer</div>
+  </div>
+  <div class="denom-row" style="flex:1;">
+    <div class="denom-card denom-catholic">
+      <div class="denom-head">⛪ <span data-en="Catholic Church" data-id="Gereja Katolik">Catholic Church</span></div>
+      <div class="denom-body">
+        <ul class="bullet-list">
+          <li data-en="Sacramental theology — Eucharist requires physical presence" data-id="Teologi sakramental — Ekaristi membutuhkan kehadiran fisik">Sacramental theology — Eucharist requires physical presence</li>
+          <li data-en="Incarnational principle: John 1:14 & real presence doctrine" data-id="Prinsip Inkarnasi: Yoh 1:14 & doktrin real presence">Incarnational principle: John 1:14 & real presence doctrine</li>
+          <li data-en="Digital tools: accepted as personal devotional aids only" data-id="Alat digital: diterima hanya sebagai sarana devosi pribadi">Digital tools: accepted as personal devotional aids only</li>
+          <li data-en="Post-pandemic: physical attendance reaffirmed as norm" data-id="Pasca-pandemi: kehadiran fisik ditegaskan kembali sebagai norma">Post-pandemic: physical attendance reaffirmed as norm</li>
+        </ul>
+      </div>
+      <div class="denom-verdict" data-en="🔶 Cautious — Limited to personal devotion" data-id="🔶 Hati-hati — Terbatas pada devosi pribadi">🔶 Cautious — Limited to personal devotion</div>
+    </div>
+    <div class="denom-card denom-protestant">
+      <div class="denom-head">📖 <span data-en="Protestant & Evangelical" data-id="Protestan & Evangelikal">Protestant & Evangelical</span></div>
+      <div class="denom-body">
+        <ul class="bullet-list">
+          <li data-en="Church = people gathered around Word & Spirit" data-id="Gereja = orang berkumpul di sekitar Firman & Roh">Church = people gathered around Word & Spirit</li>
+          <li data-en="Virtual gathering can, in principle, constitute genuine church" data-id="Pertemuan virtual pada prinsipnya bisa menjadi gereja yang genuine">Virtual gathering can, in principle, constitute genuine church</li>
+          <li data-en="FBC Glenarden: model of integrated digital ministry" data-id="FBC Glenarden: model pelayanan digital terintegrasi">FBC Glenarden: model of integrated digital ministry</li>
+          <li data-en="Warning: digital convenience must not displace embodied commitment" data-id="Peringatan: kemudahan digital tidak boleh menggantikan komitmen embodied">Warning: digital convenience must not displace embodied commitment</li>
+        </ul>
+      </div>
+      <div class="denom-verdict" data-en="🔵 Open — Contextual flexibility" data-id="🔵 Terbuka — Fleksibilitas kontekstual">🔵 Open — Contextual flexibility</div>
+    </div>
+    <div class="denom-card denom-pentecostal">
+      <div class="denom-head">🔥 <span data-en="Pentecostal Church" data-id="Gereja Pentakostal">Pentecostal Church</span></div>
+      <div class="denom-body">
+        <ul class="bullet-list">
+          <li data-en="Spirit moves beyond physical boundaries — technology as mission tool" data-id="Roh bergerak melampaui batas fisik — teknologi sebagai alat misi">Spirit moves beyond physical boundaries — technology as mission tool</li>
+          <li data-en="Digital platforms for global evangelism & intercessory networks" data-id="Platform digital untuk evangelisme global & jaringan doa syafaat">Digital platforms for global evangelism & intercessory networks</li>
+          <li data-en="Most enthusiastic adoption of digital worship tools" data-id="Adopsi alat ibadah digital paling antusias">Most enthusiastic adoption of digital worship tools</li>
+          <li data-en="Risk: commercialization & prosperity gospel distortion" data-id="Risiko: komersialisasi & distorsi prosperity gospel">Risk: commercialization & prosperity gospel distortion</li>
+        </ul>
+      </div>
+      <div class="denom-verdict" data-en="🟢 Enthusiastic — Spirit-led innovation" data-id="🟢 Antusias — Inovasi dipimpin Roh">🟢 Enthusiastic — Spirit-led innovation</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 8: 4 CRITERIA (VISUAL)              -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-dark" style="padding:4% 6%;flex-direction:column;" data-index="7">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Chapter III · Key Finding" data-id="Bab III · Temuan Kunci">Chapter III · Key Finding</div>
+    <div class="slide-title" data-en="Four Theological Criteria for Valid Digital Prayer" data-id="Empat Kriteria Teologis untuk Doa Digital yang Sah">Four Theological Criteria for Valid Digital Prayer</div>
+  </div>
+  <div class="cols-2" style="flex:1;gap:2.5%;">
+    <div class="criteria-item" style="background:rgba(255,255,255,0.05);border-radius:6px;padding:3%;border-bottom:none;">
+      <span class="criteria-icon">🗣️</span>
+      <div>
+        <div style="font-weight:600;font-size:clamp(9px,1.05vw,11px);color:var(--gold-light);margin-bottom:2%;" data-en="Criterion 1 — Authentic Communication" data-id="Kriteria 1 — Komunikasi Autentik">Criterion 1 — Authentic Communication</div>
+        <div style="font-size:clamp(8px,0.9vw,10px);color:rgba(250,246,238,0.75);line-height:1.6;" data-en="Prayer must remain authentic personal communication with God — not performance for human audiences. (Basis: Bounds; Matthew 6:5–6)" data-id="Doa harus tetap merupakan komunikasi personal autentik dengan Tuhan — bukan pertunjukan untuk audiens manusia. (Dasar: Bounds; Matius 6:5–6)">Prayer must remain authentic personal communication with God — not performance for human audiences. (Basis: Bounds; Matthew 6:5–6)</div>
+      </div>
+    </div>
+    <div class="criteria-item" style="background:rgba(255,255,255,0.05);border-radius:6px;padding:3%;border-bottom:none;">
+      <span class="criteria-icon">✝️</span>
+      <div>
+        <div style="font-weight:600;font-size:clamp(9px,1.05vw,11px);color:var(--gold-light);margin-bottom:2%;" data-en="Criterion 2 — Incarnational Principle" data-id="Kriteria 2 — Prinsip Inkarnasi">Criterion 2 — Incarnational Principle</div>
+        <div style="font-size:clamp(8px,0.9vw,10px);color:rgba(250,246,238,0.75);line-height:1.6;" data-en="Digital prayer must complement, not replace, embodied worship and sacramental life. (Basis: John 1:14; Catechism of the Catholic Church)" data-id="Doa digital harus melengkapi, bukan menggantikan, ibadah yang embodied dan kehidupan sakramental. (Dasar: Yoh 1:14; Katekismus)">Digital prayer must complement, not replace, embodied worship and sacramental life. (Basis: John 1:14; Catechism of the Catholic Church)</div>
+      </div>
+    </div>
+    <div class="criteria-item" style="background:rgba(255,255,255,0.05);border-radius:6px;padding:3%;border-bottom:none;">
+      <span class="criteria-icon">🤝</span>
+      <div>
+        <div style="font-weight:600;font-size:clamp(9px,1.05vw,11px);color:var(--gold-light);margin-bottom:2%;" data-en="Criterion 3 — Genuine Community (Koinonia)" data-id="Kriteria 3 — Komunitas Autentik (Koinonia)">Criterion 3 — Genuine Community (Koinonia)</div>
+        <div style="font-size:clamp(8px,0.9vw,10px);color:rgba(250,246,238,0.75);line-height:1.6;" data-en="Digital participation must strengthen, not displace, the gathered church and its accountability. (Basis: Acts 2:42; Hebrews 10:25)" data-id="Partisipasi digital harus memperkuat, bukan menggantikan, gereja yang berkumpul dan akuntabilitasnya. (Dasar: Kis 2:42; Ibrani 10:25)">Digital participation must strengthen, not displace, the gathered church and its accountability. (Basis: Acts 2:42; Hebrews 10:25)</div>
+      </div>
+    </div>
+    <div class="criteria-item" style="background:rgba(255,255,255,0.05);border-radius:6px;padding:3%;border-bottom:none;">
+      <span class="criteria-icon">📜</span>
+      <div>
+        <div style="font-weight:600;font-size:clamp(9px,1.05vw,11px);color:var(--gold-light);margin-bottom:2%;" data-en="Criterion 4 — Ecclesial Authority & Scripture" data-id="Kriteria 4 — Otoritas Gereja & Alkitab">Criterion 4 — Ecclesial Authority & Scripture</div>
+        <div style="font-size:clamp(8px,0.9vw,10px);color:rgba(250,246,238,0.75);line-height:1.6;" data-en="Practice must be grounded in scriptural truth and subject to pastoral oversight of the church. (Basis: Westminster Confession; McGrath)" data-id="Praktik harus berakar pada kebenaran Alkitab dan tunduk pada pengawasan pastoral gereja. (Dasar: Westminster Confession; McGrath)">Practice must be grounded in scriptural truth and subject to pastoral oversight of the church. (Basis: Westminster Confession; McGrath)</div>
+      </div>
+    </div>
+  </div>
+  <div class="dark-highlight" style="margin-top:3%;text-align:center;">
+    <span data-en="When all four criteria are fulfilled → Digital prayer is <strong>Valid Though Limited</strong>" data-id="Ketika keempat kriteria terpenuhi → Doa digital bersifat <strong>Valid Though Limited</strong>">When all four criteria are fulfilled → Digital prayer is <strong>Valid Though Limited</strong></span>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 9: CONCLUSIONS                      -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-content" data-index="8">
+  <div class="slide-header">
+    <div class="slide-tag" data-en="Chapter IV · Conclusion" data-id="Bab IV · Kesimpulan">Chapter IV · Conclusion</div>
+    <div class="slide-title" data-en="Answers to the Two Research Questions" data-id="Jawaban atas Dua Rumusan Masalah">Answers to the Two Research Questions</div>
+  </div>
+  <div class="concl-wrap">
+    <div class="concl-rm">
+      <div class="concl-rm-label" data-en="Research Question 1 — Validity" data-id="Rumusan Masalah 1 — Validitas">Research Question 1 — Validity</div>
+      <div style="font-size:clamp(8px,0.95vw,10.5px);line-height:1.7;">
+        <span data-en="Online prayer <strong>can be considered valid</strong> in Christian teaching, but only in a <strong>conditional and limited sense</strong>. It qualifies as <em>valid though limited</em> worship — valid because it preserves the relational essence of prayer as communion with God; limited because it cannot replicate embodied presence, sacramental participation, or the depth of face-to-face community. This conclusion holds across Catholic, Protestant, and Pentecostal traditions, each weighting the four criteria according to its own theological commitments." data-id="Doa online <strong>dapat dianggap sah</strong> dalam ajaran Kristen, tetapi hanya dalam arti yang <strong>kondisional dan terbatas</strong>. Ia memenuhi syarat sebagai ibadah <em>valid though limited</em> — sah karena mempertahankan esensi relasional doa sebagai persekutuan dengan Tuhan; terbatas karena tidak dapat mereplikasi kehadiran embodied, partisipasi sakramental, atau kedalaman komunitas tatap muka. Kesimpulan ini berlaku di tradisi Katolik, Protestan, dan Pentakostal, masing-masing menimbang empat kriteria sesuai komitmen teologisnya sendiri.">Online prayer <strong>can be considered valid</strong> in Christian teaching, but only in a <strong>conditional and limited sense</strong>. It qualifies as <em>valid though limited</em> worship — valid because it preserves the relational essence of prayer as communion with God; limited because it cannot replicate embodied presence, sacramental participation, or the depth of face-to-face community.</span>
+      </div>
+    </div>
+    <div class="concl-rm">
+      <div class="concl-rm-label" data-en="Research Question 2 — Theological Perspectives" data-id="Rumusan Masalah 2 — Perspektif Teologis">Research Question 2 — Theological Perspectives</div>
+      <div style="font-size:clamp(8px,0.95vw,10.5px);line-height:1.7;">
+        <span data-en="Christian theological perspectives on digital prayer are <strong>qualified and tradition-dependent</strong>. Catholic theology maintains sacramental caution rooted in the Incarnational principle. Protestant theology exhibits word-centered openness — virtual gathering can constitute genuine church. Pentecostal theology embraces spirit-led innovation as a tool for global mission. The diversity of responses reflects each tradition's foundational theological commitments about what prayer, church, and embodiment mean in worship." data-id="Perspektif teologi Kristen terhadap doa digital bersifat <strong>terkualifikasi dan bergantung tradisi</strong>. Teologi Katolik mempertahankan kehati-hatian sakramental yang berakar pada prinsip Inkarnasi. Teologi Protestan menunjukkan keterbukaan berbasis Firman — pertemuan virtual dapat merupakan gereja yang genuine. Teologi Pentakostal merangkul inovasi dipimpin Roh sebagai alat misi global. Keberagaman respons mencerminkan komitmen teologis fundamental masing-masing tradisi.">Christian theological perspectives on digital prayer are <strong>qualified and tradition-dependent</strong>. Catholic theology maintains sacramental caution rooted in the Incarnational principle. Protestant theology exhibits word-centered openness. Pentecostal theology embraces spirit-led innovation as a tool for global mission.</span>
+      </div>
+    </div>
+    <div class="cols-3" style="gap:2%;">
+      <div style="text-align:center;padding:2%;background:#fff8f0;border-radius:6px;border:1px solid #d4956e;">
+        <div style="font-size:clamp(7px,0.8vw,9px);font-weight:700;color:#8b4020;letter-spacing:1px;text-transform:uppercase;" data-en="Catholic" data-id="Katolik">Catholic</div>
+        <div style="font-size:clamp(7px,0.85vw,9.5px);color:#5a2a10;margin-top:2%;line-height:1.5;" data-en="Cautious — devout supplement only" data-id="Hati-hati — hanya suplemen devosi">Cautious — devout supplement only</div>
+      </div>
+      <div style="text-align:center;padding:2%;background:#f0f4ff;border-radius:6px;border:1px solid #7090d0;">
+        <div style="font-size:clamp(7px,0.8vw,9px);font-weight:700;color:#2040a0;letter-spacing:1px;text-transform:uppercase;" data-en="Protestant" data-id="Protestan">Protestant</div>
+        <div style="font-size:clamp(7px,0.85vw,9.5px);color:#1a2860;margin-top:2%;line-height:1.5;" data-en="Open — contextual, Word-centered" data-id="Terbuka — kontekstual, berbasis Firman">Open — contextual, Word-centered</div>
+      </div>
+      <div style="text-align:center;padding:2%;background:#f4fff0;border-radius:6px;border:1px solid #70b870;">
+        <div style="font-size:clamp(7px,0.8vw,9px);font-weight:700;color:#207020;letter-spacing:1px;text-transform:uppercase;" data-en="Pentecostal" data-id="Pentakostal">Pentecostal</div>
+        <div style="font-size:clamp(7px,0.85vw,9.5px);color:#104810;margin-top:2%;line-height:1.5;" data-en="Enthusiastic — Spirit-led mission" data-id="Antusias — misi dipimpin Roh">Enthusiastic — Spirit-led mission</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SLIDE 10: CLOSING                         -->
+<!-- ══════════════════════════════════════════ -->
+<div class="slide slide-cover" data-index="9">
+  <div class="cover-label" data-en="Thank You · Questions & Discussion" data-id="Terima Kasih · Tanya Jawab">Thank You · Questions & Discussion</div>
+  <div class="cover-title" data-en="Digital Prayer is<br><em>Valid Though Limited</em>" data-id="Doa Digital bersifat<br><em>Valid Though Limited</em>">
+    Digital Prayer is<br><em>Valid Though Limited</em>
+  </div>
+  <div class="cover-divider"></div>
+  <div style="font-size:clamp(8px,1vw,11px);color:rgba(250,246,238,0.6);line-height:2;margin-bottom:3%;">
+    <span data-en="Theologically legitimate when the four criteria are fulfilled." data-id="Sah secara teologis ketika empat kriteria terpenuhi.">Theologically legitimate when the four criteria are fulfilled.</span><br>
+    <span style="font-style:italic;color:var(--gold-light);" data-en="Authentic Communication · Incarnational Principle · Koinonia · Ecclesial Authority" data-id="Komunikasi Autentik · Prinsip Inkarnasi · Koinonia · Otoritas Gereja">Authentic Communication · Incarnational Principle · Koinonia · Ecclesial Authority</span>
+  </div>
+  <div class="cover-meta">
+    <span data-en="Sigap Dwi Aminullah · NIM. 43.2022.212199" data-id="Sigap Dwi Aminullah · NIM. 43.2022.212199">Sigap Dwi Aminullah · NIM. 43.2022.212199</span><br>
+    <span data-en="Comparative Study of Religions · Faculty of Ushuluddin" data-id="Perbandingan Agama · Fakultas Ushuluddin">Comparative Study of Religions · Faculty of Ushuluddin</span><br>
+    <span data-en="Universitas Darussalam Gontor" data-id="Universitas Darussalam Gontor">Universitas Darussalam Gontor</span>
+  </div>
+</div>
+
+</div><!-- end slide-wrapper -->
+</div><!-- end stage -->
+
+<!-- NAVIGATION -->
+<div class="nav-wrap">
+  <button class="nav-btn" id="prevBtn" onclick="changeSlide(-1)" disabled>◀</button>
+  <div class="dots-wrap" id="dotsWrap"></div>
+  <button class="nav-btn" id="nextBtn" onclick="changeSlide(1)">▶</button>
+</div>
+
+<div class="kbd-hint">
+  <span class="kbd">←</span> <span class="kbd">→</span> arrow keys &nbsp;·&nbsp; <span class="kbd">F</span> fullscreen
+</div>
+
+<script>
+const SLIDES = document.querySelectorAll('.slide');
+const TOTAL = SLIDES.length;
+let current = 0;
+let lang = 'en';
+
+// Build dots
+const dotsWrap = document.getElementById('dotsWrap');
+for(let i=0;i<TOTAL;i++){
+  const d = document.createElement('div');
+  d.className = 'dot' + (i===0?' active':'');
+  d.onclick = ()=>goTo(i);
+  dotsWrap.appendChild(d);
+}
+
+function goTo(n){
+  SLIDES[current].classList.remove('active');
+  dotsWrap.children[current].classList.remove('active');
+  current = Math.max(0, Math.min(TOTAL-1, n));
+  SLIDES[current].classList.add('active');
+  dotsWrap.children[current].classList.add('active');
+  document.getElementById('prevBtn').disabled = current===0;
+  document.getElementById('nextBtn').disabled = current===TOTAL-1;
+  document.getElementById('counterDisplay').textContent = (current+1)+' / '+TOTAL;
+}
+
+function changeSlide(dir){ goTo(current+dir); }
+
+// Language switcher
+function setLang(l){
+  lang = l;
+  document.getElementById('btnEN').classList.toggle('active', l==='en');
+  document.getElementById('btnID').classList.toggle('active', l==='id');
+
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    const val = el.getAttribute('data-'+l);
+    if(val !== null) el.innerHTML = val;
+  });
+}
+
+// Keyboard nav
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight'||e.key==='ArrowDown') changeSlide(1);
+  if(e.key==='ArrowLeft'||e.key==='ArrowUp') changeSlide(-1);
+  if(e.key==='f'||e.key==='F'){
+    if(!document.fullscreenElement) document.querySelector('.slide-wrapper').requestFullscreen();
+    else document.exitFullscreen();
+  }
+});
+</script>
+</body>
+</html>
